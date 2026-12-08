@@ -369,6 +369,17 @@
           }
         </section>
 
+        <section class="section" style="margin-bottom:26px;">
+          <div class="chip-row" aria-label="Quick browse by language and category">
+            <a href="#/browse" class="chip active">All ${data.titles.length} Titles</a>
+            ${data.facets.languages
+              .map((l) => `<a href="#/browse?language=${encodeURIComponent(l)}" class="chip">${esc(l)}</a>`)
+              .join('')}
+            <a href="#/browse?type=ott" class="chip">OTT Shows</a>
+            <a href="#/browse?certified=true" class="chip" style="background:var(--gold-bg);color:var(--gold);border-color:var(--gold-border);">★ Certified Sahi</a>
+          </div>
+        </section>
+
         <section class="section">
           <div class="section-header">
             <div>
@@ -659,7 +670,8 @@
                 </form>`
               : `<p style="margin:0 0 12px;color:var(--muted);">Sign in or create a free account to mark <strong>${esc(t.title)}</strong> as Sahi or Nahi and update the live Audience SahiMeter.</p>
                  <div class="chip-row">
-                   <button type="button" class="btn btn-primary" id="inline-signin-btn">Sign In to Rate</button>
+                   <button type="button" class="btn btn-sahi" id="inline-demo-signin-btn">Try Instant Demo (@cinephile)</button>
+                   <button type="button" class="btn btn-primary" id="inline-signin-btn">Sign In</button>
                    <button type="button" class="btn btn-outline" id="inline-register-btn">Create Account</button>
                  </div>`
           }
@@ -699,6 +711,8 @@
     `;
 
     // Bind rating interactions
+    const inlineDemo = document.getElementById('inline-demo-signin-btn');
+    if (inlineDemo) inlineDemo.addEventListener('click', handleDemoLogin);
     const inlineSignIn = document.getElementById('inline-signin-btn');
     if (inlineSignIn) inlineSignIn.addEventListener('click', () => openAuthModal('login'));
     const inlineRegister = document.getElementById('inline-register-btn');
@@ -845,6 +859,22 @@
     modal.classList.remove('hidden');
   }
 
+  async function handleDemoLogin() {
+    try {
+      const data = await apiRequest('/api/auth/login', {
+        method: 'POST',
+        body: { username: 'cinephile', password: 'sahi123' },
+      });
+      state.user = data.user;
+      closeAuthModal();
+      renderAuthControls();
+      showToast(`Signed in as @${data.user.username}`);
+      await route();
+    } catch (err) {
+      showToast(err.message || 'Demo login failed');
+    }
+  }
+
   async function handleLogout() {
     await apiRequest('/api/auth/logout', { method: 'POST' });
     state.user = null;
@@ -908,6 +938,8 @@
     document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => openAuthModal(btn.dataset.authTab));
     });
+    const demoBtn = document.getElementById('demo-signin-btn');
+    if (demoBtn) demoBtn.addEventListener('click', handleDemoLogin);
 
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
