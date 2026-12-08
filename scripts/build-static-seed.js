@@ -16,7 +16,7 @@ for (const title of seed.titles) {
   fs.writeFileSync(path.join(postersDir, `${title.slug}.svg`), svg, 'utf8');
   const jpgExists = fs.existsSync(path.join(postersDir, `${title.slug}.jpg`));
   title.posterUrl = jpgExists ? `/posters/${title.slug}.jpg` : `/posters/${title.slug}.svg`;
-  const directors = String(title.director || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const directors = String(title.director || '').split(/[,&]/).map((s) => s.trim()).filter(Boolean);
   title.castProfiles = [
     ...directors.map((name) => ({ name, role: title.type === 'ott' ? 'Creator' : 'Director', photoUrl: castPhotos[name] || null })),
     ...(title.cast || []).map((name) => ({ name, role: 'Cast', photoUrl: castPhotos[name] || null })),

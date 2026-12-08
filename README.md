@@ -1,42 +1,41 @@
-# SahiNahi
+# SahiNahi — Indian Cinema & OTT Review Aggregator
 
 **Live App:** https://sahinahi-app.fly.dev  
 **Source Repository:** https://github.com/402goose/sahinahi
 
-**SahiNahi** is an Indian movie and OTT review aggregator inspired by Rotten Tomatoes, where **Sahi** means fresh (positive) and **Nahi** means rotten (negative). Every title’s Critic and Audience score is the percentage of **Sahi** reviews.
+**SahiNahi** (*सही · नहीं*) is an Indian movie and OTT review aggregator inspired by Rotten Tomatoes, where **Sahi** means fresh (positive) and **Nahi** means rotten (negative). Every title tracks both its **Sahi-Meter** (published Indian film critics) and **Janta-Meter** (live user ratings), alongside aggregated Indian Reddit community discussions and native-script localization across 8 languages.
 
-## Features
+## Highlights
 
-- **22 Seeded Real Indian Titles** (17 movies + 5 OTT shows) spanning 7 Indian languages: **Hindi (7), Tamil (4), Malayalam (3), Telugu (2), Kannada (2), Bengali (2), and Marathi (2)**, with 159 critic reviews and 103 initial audience ratings.
-- **Homepage**: Hero spotlight, **Trending Now**, **New Releases**, and **Certified Sahi** showcases.
-- **Title Detail Pages**: Bespoke lightweight theatrical SVG poster, cast, director/creator, language (with native script), release date, runtime/seasons, streaming/theatrical availability, **Critic Sahi%**, **Audience Sahi%**, and full critic + audience review lists.
-- **Search & Multi-Facet Filters**: Search by title, cast, director, language, or genre; filter by language pills, genre, format (Movies / OTT Shows), Certified Sahi status, and sort order.
-- **User Accounts & Live Ratings**: Register or sign in (salted `scrypt` password hashing + HttpOnly session cookies) to rate any title **Sahi** or **Nahi** with a short review (up to 500 characters), edit or delete your review, and immediately update the live **Audience Sahi%**.
-- **Certified Sahi Badge**: Automatically awarded **only** when a title achieves **≥ 75% Critic Sahi** across **at least 6 critic reviews** (explicitly excluding titles below 75% such as *Kalki 2898 AD* [71%] and *Heeramandi* [67%], titles with fewer than 6 critic reviews such as *Kerala Crime Files* [80% across 5 critics], and Nahi titles such as *Indian 2* [33%] and *Adipurush* [17%]).
-- **Responsive Mobile & Desktop UI**: Mobile-first breakpoints (`900px`, `680px`, `420px`) with zero external build/CDN dependencies.
-- **Dual Deployment Support**: Runs as a zero-dependency Node.js full-stack server (`server.js`) with JSON persistence, and also includes a prebuilt static fallback (`public/`) for instant static hosting (Vercel, Netlify, Cloudflare Pages, GitHub Pages) backed by `localStorage`.
+- **22 Real Indian Titles (17 Feature Films + 5 OTT Series)** spanning all **7 major languages**: Hindi (7), Tamil (4), Malayalam (3), Telugu (2), Kannada (2), Bengali (2), and Marathi (2), complete with **22 real official posters** and **85 bundled actor & director headshots**.
+- **Real Indian Press Attribution & Reddit Community Pulse**: **159 critic reviews** referencing real Indian outlets (*The Indian Express*, *The Hindu*, *Hindustan Times*, *Galatta Plus / Baradwaj Rangan*, *The New Indian Express*, *Scroll.in*, *NDTV*, *The Times of India*, *Film Companion*, *The News Minute*, *RogerEbert.com*) with `Verified Press` badges and clickable `Read full review` links on every title, plus aggregated discussions from `r/IndianCinema`, `r/bollywood`, `r/MalayalamMovies`, `r/kollywood`, `r/tollywood`, `r/ChitraLoka`, `r/kolkata`, `r/marathi`, and `r/IndianOTTbestof`.
+- **Live 8-Language UI Toggle (`EN` / `हिन्दी` / `தமிழ்` / `తెలుగు` / `മലയാളം` / `ಕನ್ನಡ` / `বাংলা` / `मराठी`)**: Switch interface labels, meters, and native-script titles (`12वीं फेल`, `लापता लेडीज़`, `மகாராஜா`, `മഞ്ഞുമ്മൽ ബോയ്സ്`, `కల్కి 2898 AD`, etc.) in real time, and search in English or regional scripts.
+- **Homepage Experience**: 3D stacked poster-fan **Now Showing** hero marquee, **Top 10 in India** giant outlined rank rail, **New Releases**, **Certified Sahi** showcase, and a **Sahi vs. Nahi — Critics & Janta Split** showcase demonstrating Nahi verdicts and strict Certified Sahi boundary thresholds.
+- **Rich Title Pages & Seamless Discovery**: Full poster + blurred backdrop, Critics Consensus, dual **Sahi-Meter** & **Janta-Meter**, clickable **Cast & Crew** photo profiles, clickable genre pills, Reddit Community Pulse cards, filterable Critic & Janta reviews, **More Like This** recommendations, and 1-click **Share** & **Cast Your Verdict** flows.
+- **User Accounts & Instant Demo Mode**: Full signup/login (`scrypt` salted password hashing + HttpOnly session cookies) plus 1-click `@cinephile` demo sign-in (`cinephile` / `sahi123`). Signed-in users can rate any title **Sahi** or **Nahi** with a short review (up to 500 characters), edit or delete their review, and watch the **Janta-Meter** update immediately.
+- **Strict Certified Sahi (`स`) Wax Seal**: Awarded **only** when a title achieves **≥ 75% Critic Sahi** across **at least 6 critic reviews** (explicitly excluding titles under 75% like *Kalki 2898 AD* [71%] and *Heeramandi* [67%], titles with fewer than 6 critics like *Kerala Crime Files* [80% / 5 critics], and Nahi titles like *Indian 2* [33%] and *Adipurush* [17%]).
+- **Responsive Mobile & Desktop + Dual Hosting**: Zero-overflow mobile (`390px`), tablet, and desktop layouts; zero third-party runtime dependencies; runs as a Node.js full-stack server (`server.js`) or static fallback (`public/` + `localStorage`).
 
 ## Quick Start
 
-Requires **Node.js ≥ 20** (no `npm install` needed — zero third-party runtime dependencies).
+Requires **Node.js ≥ 20** (zero `npm install` dependencies required).
 
 ```bash
 # Start full-stack server on http://localhost:3000
 npm start
 
-# Run automated API, scoring, auth, badge, and asset tests
+# Run automated API, scoring, Certified Sahi boundary, auth, and asset tests
 npm test
 
-# Rebuild static fallback assets in public/ (posters + static-data.js)
+# Rebuild static fallback seed in public/static-data.js
 npm run build:static
 ```
 
 ### Demo Account
 
-- **Username**: `cinephile`
-- **Password**: `sahi123`
-
-You can also register any new account directly from the **Join** / **Create Account** modal.
+- **Username:** `cinephile`
+- **Password:** `sahi123`
+- Or click **Instant Demo (`@cinephile`)** on any title page or in the Sign In modal, or create a new account under **Join**.
 
 ## Scoring & Badge Rules
 
@@ -44,19 +43,12 @@ You can also register any new account directly from the **Join** / **Create Acco
 | --- | --- |
 | **Sahi (Fresh)** | Score ≥ 60% Sahi reviews |
 | **Nahi (Rotten)** | Score < 60% Sahi reviews |
-| **Certified Sahi (`★`)** | Critic Sahi% ≥ 75% **and** Critic review count ≥ 6 |
+| **Certified Sahi (`स`)** | Critic Sahi% ≥ 75% **and** Critic review count ≥ 6 |
 
 ## Project Structure
 
 - `server.js` — Zero-dependency Node.js HTTP server, REST API, session auth, JSON persistence, and static file server.
-- `lib/scoring.js` — Shared Critic/Audience Sahi% calculation, Certified Sahi badge eligibility, and filter/sort logic.
-- `lib/posters.js` — Lightweight (<3 KB) SVG poster generator with Indian cinema motifs and native language scripts.
-- `data/seed.js` — 22 seeded real Indian movies and OTT shows with critic and audience reviews.
-- `public/` — Responsive frontend (`index.html`, `styles.css`, `app.js`, prebuilt `static-data.js`, and `posters/*.svg`).
-- `scripts/build-static-seed.js` — Generates `public/posters/*.svg` and `public/static-data.js`.
-- `tests/sahinahi.test.js` — Automated end-to-end verification suite using `node:test`.
-
-## Deploying
-
-- **Node.js host (Render / Railway / Fly.io)**: Start command `npm start` (honors `process.env.PORT`).
-- **Static host (Vercel / Netlify / Cloudflare Pages / GitHub Pages)**: Deploy the `public/` directory directly; `app.js` automatically detects static hosting and uses `public/static-data.js` + `localStorage`.
+- `lib/scoring.js` — Shared Sahi-Meter / Janta-Meter math, Certified Sahi gating, and multi-facet search/filter/sort engine.
+- `data/seed.js`, `data/real-reviews.js`, `data/consensus.js`, `data/cast-photos.json` — 22 Indian titles, native-script titles, verified press reviews, Reddit pulse, and cast headshots.
+- `public/` — Responsive frontend (`index.html`, `styles.css`, `app.js`, `i18n.js`, `static-data.js`, `posters/*.jpg`, `cast/*.jpg`).
+- `tests/sahinahi.test.js` — End-to-end automated test suite (`node:test`).

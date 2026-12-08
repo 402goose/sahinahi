@@ -400,6 +400,38 @@
     });
   }
 
+  function renderSplitCard(item) {
+    const isNahi = item.criticVerdict === 'nahi';
+    const reason = isNahi
+      ? `Nahi Verdict (<60% Critics)`
+      : item.criticReviewCount < 6
+      ? `Not Certified (${item.criticReviewCount}/6 critics min)`
+      : `Not Certified (${item.criticScore}% < 75% threshold)`;
+    return `
+      <a href="#/title/${encodeURIComponent(item.slug)}" class="split-card" data-slug="${esc(item.slug)}">
+        <div class="split-top">
+          <img class="split-poster" src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" loading="lazy" />
+          <div class="split-head-copy">
+            <h3 class="split-title">${esc(state.uiLang !== 'en' && item.nativeTitle ? item.nativeTitle : item.title)}</h3>
+            <div class="split-meta">${esc(item.language)} &middot; ${item.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(item.releaseDate).slice(0, 4))}</div>
+            <span class="pill ${isNahi ? 'pill-nahi' : 'pill-mixed'}">${isNahi ? `${iconNahi(13)} ${esc(t('nahi'))}` : `${iconSahi(13)} ${esc(t('sahi'))}`}</span>
+          </div>
+        </div>
+        <div class="split-bars">
+          <div class="split-bar-row">
+            <div class="split-bar-lbl"><span>${esc(t('sahiMeter'))}</span><span>${item.criticScore}%</span></div>
+            <div class="split-track"><div class="split-fill ${esc(item.criticVerdict)}" style="width:${item.criticScore ?? 0}%"></div></div>
+          </div>
+          <div class="split-bar-row">
+            <div class="split-bar-lbl"><span>${esc(t('jantaMeter'))}</span><span>${item.audienceScore}%</span></div>
+            <div class="split-track"><div class="split-fill ${esc(item.audienceVerdict)}" style="width:${item.audienceScore ?? 0}%"></div></div>
+          </div>
+        </div>
+        <div class="split-reason ${isNahi ? 'is-nahi' : 'is-borderline'}">${esc(reason)}</div>
+      </a>
+    `;
+  }
+
   function renderHeroMarquee(featured, idx) {
     const count = featured.length;
     const current = featured[idx] || featured[0];
@@ -422,9 +454,16 @@
             <span class="pill pill-dark">${esc(current.language)} &middot; ${current.type === 'ott' ? esc(t('ottSeries')) : esc(t('featureFilm'))}</span>
             ${current.certifiedSahi ? `<span class="pill pill-certified">${iconCertified(16)} ${esc(t('certifiedSahi'))}</span>` : ''}
           </div>
-          ${current.nativeTitle ? `<div class="hero-native-eyebrow">${esc(showNativePrimary ? current.title : current.nativeTitle)}</div>` : ''}
-          <h1 class="hero-title"><a href="#/title/${encodeURIComponent(current.slug)}">${esc(showNativePrimary ? current.nativeTitle : current.title)}</a></h1>
-          <div class="hero-meta">${esc(current.genres.join(' / '))} &middot; Dir. ${esc(current.director)} &middot; ${esc(String(current.releaseDate).slice(0, 4))} &middot; ${esc(current.platform)}</div>
+          <div class="hero-title-row">
+            <a href="#/title/${encodeURIComponent(current.slug)}" class="hero-mobile-poster" aria-label="Open ${esc(current.title)}">
+              <img src="${esc(current.posterUrl)}" alt="${esc(current.title)} poster" />
+            </a>
+            <div>
+              ${current.nativeTitle ? `<div class="hero-native-eyebrow">${esc(showNativePrimary ? current.title : current.nativeTitle)}</div>` : ''}
+              <h1 class="hero-title"><a href="#/title/${encodeURIComponent(current.slug)}">${esc(showNativePrimary ? current.nativeTitle : current.title)}</a></h1>
+              <div class="hero-meta">${esc(current.genres.join(' / '))} &middot; Dir. ${esc(current.director)} &middot; ${esc(String(current.releaseDate).slice(0, 4))} &middot; ${esc(current.platform)}</div>
+            </div>
+          </div>
           <p class="hero-consensus">${esc(current.consensus || current.synopsis)}</p>
           <div class="hero-meters">
             <div class="hero-meter-card">
@@ -487,6 +526,8 @@
   // ---- Views ----
   async function renderHome() {
     updateActiveNav('home');
+    const globalInput = document.getElementById('global-search-input');
+    if (globalInput) globalInput.value = '';
     const root = document.getElementById('app-root');
     const data = await apiRequest('/api/titles?sort=trending');
     state.titles = data.titles;
@@ -502,6 +543,9 @@
     const featuredSlugs = ['12th-fail', 'laapataa-ladies', 'maharaja', 'manjummel-boys', 'aavesham'];
     const featured = featuredSlugs.map((sl) => data.titles.find((x) => x.slug === sl)).filter(Boolean);
     const spotlightList = featured.length ? featured : top10.slice(0, 5);
+    const polarizing = data.titles.filter((x) => !x.certifiedSahi);
+    const langCounts = {};
+    for (const item of data.titles) langCounts[item.language] = (langCounts[item.language] || 0) + 1;
 
     root.innerHTML = `
       <div class="container">
@@ -514,7 +558,7 @@
           ${data.facets.languages
             .map(
               (lang) =>
-                `<a href="#/browse?language=${encodeURIComponent(lang)}" class="chip">${esc(lang)} <span class="chip-native">${esc(LANG_NATIVE_MAP[lang] || '')}</span></a>`
+                `<a href="#/browse?language=${encodeURIComponent(lang)}" class="chip">${esc(lang)} <span class="chip-native">${esc(LANG_NATIVE_MAP[lang] || '')} &middot; ${langCounts[lang] || 0}</span></a>`
             )
             .join('')}
           <a href="#/browse?type=ott" class="chip">${esc(t('ottSeries'))}</a>
@@ -555,21 +599,41 @@
           </div>
           <div class="card-grid">${certified.map(renderCard).join('')}</div>
         </section>
+
+        ${
+          polarizing.length
+            ? `<section class="section" id="polarizing-section">
+                <div class="section-header">
+                  <div>
+                    <h2 class="section-title">${esc(t('polarizingTitle'))}</h2>
+                    <p class="section-subtitle">${esc(t('polarizingSub'))}</p>
+                  </div>
+                  <a href="#/browse?sort=critic" class="section-link">${esc(t('viewAll'))} &rarr;</a>
+                </div>
+                <div class="split-grid">${polarizing.map(renderSplitCard).join('')}</div>
+              </section>`
+            : ''
+        }
       </div>
     `;
+
+    function setSpotlight(nextIdx) {
+      const stage = document.getElementById('hero-marquee');
+      if (!stage) return;
+      state.spotlightIdx = ((nextIdx % spotlightList.length) + spotlightList.length) % spotlightList.length;
+      stage.innerHTML = renderHeroMarquee(spotlightList, state.spotlightIdx);
+      bindHeroControls();
+    }
 
     function bindHeroControls() {
       const stage = document.getElementById('hero-marquee');
       if (!stage) return;
       stage.querySelectorAll('[data-spot-idx]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.spotlightIdx = Number(btn.dataset.spotIdx) || 0;
-          stage.innerHTML = renderHeroMarquee(spotlightList, state.spotlightIdx);
-          bindHeroControls();
-        });
+        btn.addEventListener('click', () => setSpotlight(Number(btn.dataset.spotIdx) || 0));
       });
     }
     bindHeroControls();
+    state._setHeroSpotlight = setSpotlight;
   }
 
   async function renderBrowse(queryParams) {
@@ -659,6 +723,12 @@
               ${iconCertified(16)} ${esc(t('certifiedSahi'))}
             </label>
 
+            ${
+              state.filters.q || state.filters.language !== 'All' || state.filters.genre !== 'All' || state.filters.type !== 'All' || state.filters.certified
+                ? `<button type="button" class="btn btn-outline btn-sm" id="inline-clear-filters">Clear Filters</button>`
+                : ''
+            }
+
             <span class="result-count">${data.total} ${data.total === 1 ? 'title' : 'titles'}</span>
           </div>
         </section>
@@ -711,6 +781,8 @@
 
     const resetBtn = document.getElementById('reset-filters-btn');
     if (resetBtn) resetBtn.addEventListener('click', () => { window.location.hash = '#/browse'; });
+    const inlineClear = document.getElementById('inline-clear-filters');
+    if (inlineClear) inlineClear.addEventListener('click', () => { window.location.hash = '#/browse'; });
   }
 
   async function renderTitleDetail(slug) {
@@ -740,6 +812,29 @@
           { name: item.director, role: item.type === 'ott' ? 'Creator' : 'Director', photoUrl: null },
           ...(item.cast || []).map((name) => ({ name, role: 'Cast', photoUrl: null })),
         ];
+
+    if (!state.titles.length) {
+      try {
+        const allResp = await apiRequest('/api/titles?sort=trending');
+        state.titles = allResp.titles || [];
+      } catch { /* ignore */ }
+    }
+    const relatedTitles = state.titles
+      .filter((other) => other.slug !== item.slug)
+      .map((other) => {
+        let score = 0;
+        if (other.language === item.language) score += 3;
+        if (other.type === item.type) score += 1;
+        const sharedGenres = (other.genres || []).filter((g) => (item.genres || []).includes(g)).length;
+        score += sharedGenres * 2;
+        const sharedCast = (other.cast || []).filter((c) => (item.cast || []).includes(c)).length;
+        score += sharedCast * 4;
+        if (other.certifiedSahi) score += 0.5;
+        return { other, score };
+      })
+      .sort((a, b) => b.score - a.score || (b.other.criticScore || 0) - (a.other.criticScore || 0))
+      .slice(0, 4)
+      .map((x) => x.other);
 
     const redditPulse = Array.isArray(item.redditPulse) ? item.redditPulse : [];
 
@@ -817,7 +912,13 @@
               ${item.nativeTitle ? `<div class="detail-native">${esc(showNativePrimary ? item.title : item.nativeTitle)}</div>` : ''}
               <h1 class="detail-title">${esc(showNativePrimary ? item.nativeTitle : item.title)}</h1>
               <div class="detail-submeta">
-                ${esc(formatDate(item.releaseDate))} &middot; ${esc(item.runtime)} &middot; ${esc(item.genres.join(', '))}
+                <span>${esc(formatDate(item.releaseDate))} &middot; ${esc(item.runtime)}</span>
+                ${(item.genres || []).map((g) => `<a href="#/browse?genre=${encodeURIComponent(g)}" class="genre-pill">${esc(g)}</a>`).join('')}
+              </div>
+
+              <div class="detail-action-row">
+                <button type="button" class="btn btn-brand btn-sm" id="jump-rate-btn">${esc(t('rateNowBtn'))}</button>
+                <button type="button" class="btn btn-outline btn-sm" id="share-title-btn">${esc(t('shareBtn'))}</button>
               </div>
 
               ${
@@ -877,7 +978,7 @@
             ${castProfiles
               .map(
                 (p) => `
-              <div class="cast-card">
+              <a href="#/browse?q=${encodeURIComponent(p.name)}" class="cast-card" title="See titles with ${esc(p.name)}">
                 ${
                   p.photoUrl
                     ? `<img class="cast-avatar" src="${esc(p.photoUrl)}" alt="${esc(p.name)}" loading="lazy" />`
@@ -885,7 +986,7 @@
                 }
                 <div class="cast-name">${esc(p.name)}</div>
                 <div class="cast-role">${esc(p.role)}</div>
-              </div>`
+              </a>`
               )
               .join('')}
           </div>
@@ -979,8 +1080,43 @@
             <div class="review-list" id="audience-reviews-list">${renderAudienceList(currentAudienceReviews, 'all')}</div>
           </section>
         </div>
+
+        ${
+          relatedTitles.length
+            ? `<section class="section" style="margin-top:26px;">
+                <div class="section-header">
+                  <div>
+                    <h2 class="section-title">${esc(t('moreLikeThis'))}</h2>
+                    <p class="section-subtitle">${esc(t('moreLikeThisSub'))}</p>
+                  </div>
+                  <a href="#/browse?language=${encodeURIComponent(item.language)}" class="section-link">${esc(item.language)} &rarr;</a>
+                </div>
+                <div class="card-grid">${relatedTitles.map(renderCard).join('')}</div>
+              </section>`
+            : ''
+        }
       </div>
     `;
+
+    const jumpRateBtn = document.getElementById('jump-rate-btn');
+    if (jumpRateBtn) {
+      jumpRateBtn.addEventListener('click', () => {
+        const panel = document.getElementById('rate-panel');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    const shareTitleBtn = document.getElementById('share-title-btn');
+    if (shareTitleBtn) {
+      shareTitleBtn.addEventListener('click', async () => {
+        const shareUrl = `${window.location.origin}/#/title/${encodeURIComponent(item.slug)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast(`Copied link for ${item.title}`);
+        } catch {
+          showToast(shareUrl);
+        }
+      });
+    }
 
     root.querySelectorAll('[data-cf]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1317,6 +1453,28 @@
     });
 
     window.addEventListener('hashchange', route);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAuthModal();
+        document.getElementById('profile-modal').classList.add('hidden');
+        const hm = document.getElementById('how-modal');
+        if (hm) hm.classList.add('hidden');
+        document.getElementById('search-dropdown').classList.add('hidden');
+        return;
+      }
+      const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === '/') {
+        e.preventDefault();
+        const input = document.getElementById('global-search-input');
+        if (input) input.focus();
+      } else if (e.key === 'ArrowRight' && document.getElementById('hero-marquee') && state._setHeroSpotlight) {
+        state._setHeroSpotlight(state.spotlightIdx + 1);
+      } else if (e.key === 'ArrowLeft' && document.getElementById('hero-marquee') && state._setHeroSpotlight) {
+        state._setHeroSpotlight(state.spotlightIdx - 1);
+      }
+    });
   }
 
   async function boot() {

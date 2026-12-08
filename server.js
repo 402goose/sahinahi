@@ -157,7 +157,7 @@ function createApp(options = {}) {
     const aReviews = store.audienceReviews.filter((r) => r.titleSlug === title.slug);
     const jpgPath = path.join(PUBLIC_DIR, 'posters', `${title.slug}.jpg`);
     const posterUrl = fs.existsSync(jpgPath) ? `/posters/${title.slug}.jpg` : `/posters/${title.slug}.svg`;
-    const directors = String(title.director || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const directors = String(title.director || '').split(/[,&]/).map((s) => s.trim()).filter(Boolean);
     const castProfiles = [
       ...directors.map((name) => ({ name, role: title.type === 'ott' ? 'Creator' : 'Director', photoUrl: CAST_PHOTOS[name] || null })),
       ...(title.cast || []).map((name) => ({ name, role: 'Cast', photoUrl: CAST_PHOTOS[name] || null })),

@@ -518,6 +518,14 @@ textarea {
   margin-bottom: 4px;
 }
 
+.hero-title-row {
+  display: block;
+}
+
+.hero-mobile-poster {
+  display: none;
+}
+
 .hero-title {
   margin: 0 0 8px;
   font-family: var(--font-serif);
@@ -920,6 +928,124 @@ textarea {
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75));
 }
 
+/* ---- Sahi vs. Nahi Split Showcase ---- */
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.split-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.split-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+}
+
+.split-top {
+  display: flex;
+  gap: 11px;
+  padding: 12px 12px 10px;
+  align-items: center;
+}
+
+.split-poster {
+  width: 56px;
+  height: 82px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+}
+
+.split-head-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.split-title {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.split-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.split-bars {
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.split-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.split-bar-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.split-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.split-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.split-fill.sahi {
+  background: linear-gradient(90deg, var(--gold), #22c55e);
+}
+
+.split-fill.nahi {
+  background: linear-gradient(90deg, #b91c1c, #ef4444);
+}
+
+.split-reason {
+  padding: 7px 12px;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.split-reason.is-nahi {
+  color: #fca5a5;
+}
+
+.split-reason.is-borderline {
+  color: var(--gold-soft);
+}
+
 /* ---- Standard Title Card Grid ---- */
 .card-grid {
   display: grid;
@@ -1230,7 +1356,36 @@ textarea {
 .detail-submeta {
   font-size: 0.9rem;
   color: var(--muted);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.genre-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--text-soft);
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.genre-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+.detail-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .consensus-box {
@@ -1370,16 +1525,19 @@ textarea {
 }
 
 .cast-card {
+  display: block;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 13px 10px;
   text-align: center;
-  transition: border-color 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
 .cast-card:hover {
-  border-color: rgba(245, 158, 11, 0.42);
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.55);
+  background: var(--surface-2);
 }
 
 .cast-avatar,
@@ -1860,6 +2018,10 @@ textarea {
   .top10-rail {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  .split-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -1888,15 +2050,43 @@ textarea {
 
   .hero-grid {
     grid-template-columns: 1fr;
-    padding: 24px 22px 18px;
+    padding: 20px 18px 16px;
   }
 
   .hero-fan-wrap {
     display: none;
   }
 
+  .hero-title-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .hero-mobile-poster {
+    display: block;
+    width: 88px;
+    aspect-ratio: 2 / 3;
+    border-radius: 9px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .hero-mobile-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .top10-rail {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .card-grid {
@@ -1962,6 +2152,10 @@ textarea {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr;
   }
 
   .top10-rank {
