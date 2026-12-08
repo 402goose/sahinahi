@@ -221,13 +221,13 @@ test('frontend HTML, responsive CSS, JS, and lightweight SVG posters serve clean
   assert.equal(js.status, 200);
   assert.match(js.text, /renderTitleDetail/);
 
-  // Every seeded title has a valid lightweight SVG poster (< 5 KB)
+  // Every seeded title has a valid real poster image (JPEG or SVG) and castProfiles + consensus
   const list = await api('/api/titles');
   for (const t of list.json.titles) {
     const poster = await api(t.posterUrl);
     assert.equal(poster.status, 200, `Poster failed for ${t.slug}`);
-    assert.match(poster.headers.get('content-type') || '', /image\/svg\+xml/);
-    assert.match(poster.text, /^<svg /);
-    assert.ok(Buffer.byteLength(poster.text) < 5000, `Poster too large for ${t.slug}`);
+    assert.match(poster.headers.get('content-type') || '', /image\/(jpeg|svg\+xml)/);
+    assert.ok(Array.isArray(t.castProfiles) && t.castProfiles.length >= 2, `Missing castProfiles for ${t.slug}`);
+    assert.ok(t.consensus && t.consensus.length > 20, `Missing consensus for ${t.slug}`);
   }
 });

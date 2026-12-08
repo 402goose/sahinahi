@@ -12,6 +12,10 @@ const { renderPosterSvg } = require('./lib/posters');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DEFAULT_DATA_FILE = path.join(__dirname, 'data', 'store.json');
+const CAST_PHOTOS_FILE = path.join(__dirname, 'data', 'cast-photos.json');
+const CAST_PHOTOS = fs.existsSync(CAST_PHOTOS_FILE)
+  ? JSON.parse(fs.readFileSync(CAST_PHOTOS_FILE, 'utf8'))
+  : {};
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -19,6 +23,10 @@ const MIME_TYPES = {
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml; charset=utf-8',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
 };
 
@@ -147,9 +155,17 @@ function createApp(options = {}) {
   function enrichTitle(title) {
     const cReviews = store.criticReviews.filter((r) => r.titleSlug === title.slug);
     const aReviews = store.audienceReviews.filter((r) => r.titleSlug === title.slug);
+    const jpgPath = path.join(PUBLIC_DIR, 'posters', `${title.slug}.jpg`);
+    const posterUrl = fs.existsSync(jpgPath) ? `/posters/${title.slug}.jpg` : `/posters/${title.slug}.svg`;
+    const directors = String(title.director || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const castProfiles = [
+      ...directors.map((name) => ({ name, role: title.type === 'ott' ? 'Creator' : 'Director', photoUrl: CAST_PHOTOS[name] || null })),
+      ...(title.cast || []).map((name) => ({ name, role: 'Cast', photoUrl: CAST_PHOTOS[name] || null })),
+    ];
     return {
       ...computeTitleMetrics(title, cReviews, aReviews),
-      posterUrl: `/posters/${title.slug}.svg`,
+      posterUrl,
+      castProfiles,
     };
   }
 
@@ -429,7 +445,11 @@ function createApp(options = {}) {
         const safePath = path.normalize(path.join(PUBLIC_DIR, relPath));
         if (safePath.startsWith(PUBLIC_DIR) && fs.existsSync(safePath) && fs.statSync(safePath).isFile()) {
           const ext = path.extname(safePath).toLowerCase();
-          res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+          const headers = { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' };
+          if (['.jpg', '.jpeg', '.png', '.webp', '.svg'].includes(ext)) {
+            headers['Cache-Control'] = 'public, max-age=86400';
+          }
+          res.writeHead(200, headers);
           if (method === 'HEAD') return res.end();
           return fs.createReadStream(safePath).pipe(res);
         }

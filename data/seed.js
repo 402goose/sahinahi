@@ -1,5 +1,7 @@
 'use strict';
 
+const { CRITICS_CONSENSUS, SPECIFIC_CRITIC_LEAD } = require('./consensus');
+
 const TITLES = [
   {
     slug: '12th-fail',
@@ -490,18 +492,30 @@ function buildSeedState() {
   const audienceReviews = [];
 
   TITLES.forEach((title, tIdx) => {
+    title.consensus = CRITICS_CONSENSUS[title.slug] || title.synopsis;
+    const lead = SPECIFIC_CRITIC_LEAD[title.slug] || {};
     const cPlan = CRITIC_PLAN[title.slug] || ['s', 's', 's', 's', 's', 's'];
+    let usedLeadSahi = false;
+    let usedLeadNahi = false;
     cPlan.forEach((code, idx) => {
       const profile = CRITIC_PROFILES[(tIdx + idx) % CRITIC_PROFILES.length];
       const verdict = code === 's' ? 'sahi' : 'nahi';
       const pool = verdict === 'sahi' ? SAHI_QUOTES : NAHI_QUOTES;
+      let text = pool[(tIdx + idx) % pool.length];
+      if (verdict === 'sahi' && lead.sahi && !usedLeadSahi) {
+        text = lead.sahi;
+        usedLeadSahi = true;
+      } else if (verdict === 'nahi' && lead.nahi && !usedLeadNahi) {
+        text = lead.nahi;
+        usedLeadNahi = true;
+      }
       criticReviews.push({
         id: `cr-${title.slug}-${idx + 1}`,
         titleSlug: title.slug,
         author: profile.critic,
         outlet: profile.outlet,
         verdict,
-        text: pool[(tIdx + idx) % pool.length],
+        text,
         createdAt: title.releaseDate,
       });
     });
