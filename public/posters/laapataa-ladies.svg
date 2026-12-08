@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450" role="img" aria-label="Laapataa Ladies poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C2D12"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  
+        <path d="M55,330 L55,155 Q55,78 150,62 Q245,78 245,155 L245,330" fill="none" stroke="#FEF08A" stroke-opacity="0.36" stroke-width="2"/>
+        <path d="M72,330 L72,162 Q72,96 150,82 Q228,96 228,162 L228,330" fill="#FEF08A" fill-opacity="0.08" stroke="#FEF08A" stroke-opacity="0.22" stroke-width="1"/>
+  <rect width="300" height="450" fill="url(#fade)"/>
+  <rect x="14" y="14" width="272" height="422" rx="8" fill="none" stroke="#FEF08A" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="24" y="26" width="106" height="22" rx="11" fill="#000000" fill-opacity="0.45" stroke="#FEF08A" stroke-opacity="0.5"/>
+  <text x="77" y="41" text-anchor="middle" fill="#FEF08A" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">FEATURE FILM</text>
+  <text x="274" y="41" text-anchor="end" fill="#FFFFFF" fill-opacity="0.9" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">2024</text>
+  <text x="150" y="182" text-anchor="middle" fill="#FEF08A" fill-opacity="0.92" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">हिन्दी</text>
+  <text x="150" y="205" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.72" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="2.2">HINDI</text>
+  <text x="150" y="308" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" letter-spacing="0.4">Laapataa Ladies</text>
+  <line x1="76" y1="364" x2="224" y2="364" stroke="#FEF08A" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="150" y="384" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600">Comedy • Drama</text>
+  <text x="150" y="406" text-anchor="middle" fill="#CBD5E1" fill-opacity="0.85" font-family="system-ui, -apple-system, sans-serif" font-size="10">Dir. Kiran Rao</text>
+</svg>

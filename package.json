@@ -1,0 +1,15 @@
+{
+  "name": "sahinahi",
+  "version": "1.0.0",
+  "description": "SahiNahi — Indian movie and OTT review aggregator (Sahi = Fresh, Nahi = Rotten).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:static": "node scripts/build-static-seed.js",
+    "test": "node --test tests/sahinahi.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

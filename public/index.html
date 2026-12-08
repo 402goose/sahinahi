@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SahiNahi — Indian Movies &amp; OTT Reviews (Sahi = Fresh, Nahi = Rotten)</title>
+  <meta name="description" content="SahiNahi aggregates critic and audience Sahi/Nahi reviews across Bollywood, Tamil, Telugu, Malayalam, Kannada, Bengali, Marathi films and Indian OTT shows." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="SahiNahi Home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-text"><strong>Sahi</strong><span class="brand-nahi">Nahi</span></span>
+      </a>
+
+      <form id="global-search-form" class="header-search" role="search">
+        <label class="sr-only" for="global-search-input">Search movies, OTT shows, cast, or languages</label>
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="Search titles, cast, directors, languages..."
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/browse" data-nav="browse">Explore</a>
+        <a href="#/browse?type=ott" data-nav="ott">OTT</a>
+        <a href="#/browse?certified=true" data-nav="certified">Certified Sahi</a>
+      </nav>
+
+      <div id="auth-controls" class="auth-controls"></div>
+    </div>
+  </header>
+
+  <main id="app-root" class="main-content" tabindex="-1">
+    <div class="container loading-state">Loading SahiNahi...</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span class="brand-text"><strong>Sahi</strong><span class="brand-nahi">Nahi</span></span>
+        </div>
+        <p class="footer-note">
+          India’s review aggregator across Hindi, Tamil, Telugu, Malayalam, Kannada, Bengali, and Marathi cinema &amp; OTT.
+        </p>
+      </div>
+      <div class="footer-legend">
+        <div><span class="pill pill-sahi">✓ Sahi</span> 60%+ positive reviews</div>
+        <div><span class="pill pill-nahi">✕ Nahi</span> Below 60% positive</div>
+        <div><span class="pill pill-certified">★ Certified Sahi</span> ≥75% Critic Sahi &amp; ≥6 critic reviews</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="auth-modal-close" aria-label="Close dialog">&times;</button>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="tab-btn" data-auth-tab="register">Create Account</button>
+      </div>
+      <h2 id="auth-modal-title" class="modal-title">Sign in to SahiNahi</h2>
+      <p id="auth-modal-hint" class="modal-hint">Demo account: <code>cinephile</code> / <code>sahi123</code></p>
+      <form id="auth-form" class="stack-form">
+        <label class="field">
+          <span>Username</span>
+          <input id="auth-username" name="username" type="text" required minlength="3" maxlength="24" placeholder="e.g. cinephile" autocomplete="username" />
+        </label>
+        <label class="field hidden" id="auth-displayname-wrap">
+          <span>Display Name</span>
+          <input id="auth-displayname" name="displayName" type="text" maxlength="40" placeholder="e.g. Meera Iyer" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="auth-password" name="password" type="password" required minlength="4" placeholder="Minimum 4 characters" autocomplete="current-password" />
+        </label>
+        <div id="auth-error" class="form-error hidden" role="alert"></div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card modal-wide">
+      <button type="button" class="modal-close" id="profile-modal-close" aria-label="Close dialog">&times;</button>
+      <h2 id="profile-modal-title" class="modal-title">Your SahiNahi Activity</h2>
+      <div id="profile-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static-data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
