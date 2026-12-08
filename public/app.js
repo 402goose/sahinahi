@@ -1,7 +1,21 @@
 (function () {
   'use strict';
 
+  const I18N = window.SAHINAHI_I18N || { UI_LANGS: [], DICT: { en: {} } };
+  const UI_LANG_KEY = 'sahinahi_ui_lang_v1';
+
+  const LANG_NATIVE_MAP = {
+    Hindi: 'हिन्दी',
+    Tamil: 'தமிழ்',
+    Telugu: 'తెలుగు',
+    Malayalam: 'മലയാളം',
+    Kannada: 'ಕನ್ನಡ',
+    Bengali: 'বাংলা',
+    Marathi: 'मराठी',
+  };
+
   const state = {
+    uiLang: localStorage.getItem(UI_LANG_KEY) || 'en',
     user: null,
     userReviews: [],
     titles: [],
@@ -21,22 +35,40 @@
     authTab: 'login',
   };
 
+  function t(key) {
+    const dict = I18N.DICT[state.uiLang] || I18N.DICT.en || {};
+    return dict[key] || (I18N.DICT.en && I18N.DICT.en[key]) || key;
+  }
+
   // ---- Bespoke Inline SVG Icons (Zero Emojis) ----
   function iconSahi(size = 18) {
-    return `<svg class="ic" viewBox="0 0 20 20" width="${size}" height="${size}" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#16A34A"/><path d="M6 10.3L8.8 13.1L14.3 7.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    // Golden Indian Marigold (Genda Phool) for Sahi-Meter
+    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="1.4"/><path d="M12 4.2l1.6 3.5 3.8-.5-1.9 3.3 2.7 2.7-3.8.5-.4 3.8-2-3.2-2 3.2-.4-3.8-3.8-.5 2.7-2.7-1.9-3.3 3.8.5L12 4.2z" fill="#F59E0B"/><circle cx="12" cy="12" r="2.3" fill="#FFFBEB"/></svg>`;
   }
 
   function iconNahi(size = 18) {
-    return `<svg class="ic" viewBox="0 0 20 20" width="${size}" height="${size}" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#DC2626"/><path d="M6.8 6.8L13.2 13.2M13.2 6.8L6.8 13.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+    // Crimson Slashed Seal for Nahi
+    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#DC2626" fill-opacity="0.22" stroke="#EF4444" stroke-width="1.6"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   }
 
   function iconAudience(verdict, size = 18) {
-    const fill = verdict === 'sahi' ? '#16A34A' : '#DC2626';
-    return `<svg class="ic" viewBox="0 0 20 20" width="${size}" height="${size}" aria-hidden="true"><path d="M4.5 7.5h11l-1.1 10H5.6l-1.1-10z" fill="${fill}"/><path d="M6.2 7.5a2.1 2.1 0 0 1 2.4-2.2 2.4 2.4 0 0 1 2.8 0 2.1 2.1 0 0 1 2.4 2.2" fill="none" stroke="${fill}" stroke-width="1.8" stroke-linecap="round"/><path d="M8 10.2v4.6M10 10.2v4.6M12 10.2v4.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    // Steaming Terracotta Kulhad (Chai Cup) for Janta-Meter
+    const cup = verdict === 'sahi' ? '#EA580C' : '#991B1B';
+    const steam = verdict === 'sahi' ? '#FDBA74' : '#FCA5A5';
+    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="M6.2 9.4h11.6l-1.5 9.6a2 2 0 0 1-2 1.7H9.7a2 2 0 0 1-2-1.7L6.2 9.4z" fill="${cup}"/><path d="M5.5 9.4h13" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"/><path d="M9 6.6c0-1.2 1-1.6 1-2.8M12 6.6c0-1.2 1-1.6 1-2.8M15 6.6c0-1.2 1-1.6 1-2.8" stroke="${steam}" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   }
 
-  function iconCertified(size = 16) {
-    return `<svg class="ic" viewBox="0 0 20 20" width="${size}" height="${size}" aria-hidden="true"><path d="M10 1.5l2.1 2.2 3-.4.9 2.9 2.7 1.4-1 2.8 1 2.8-2.7 1.4-.9 2.9-3-.4L10 18.5l-2.1-2.2-3 .4-.9-2.9-2.7-1.4 1-2.8-1-2.8 2.7-1.4.9-2.9 3 .4L10 1.5z" fill="#D97706"/><path d="M7 10.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function iconCertified(size = 18) {
+    // Gold Wax Seal with Devanagari 'स' (Sahi)
+    return `<svg class="ic" viewBox="0 0 28 28" width="${size}" height="${size}" aria-hidden="true"><path d="M14 1.8l2.8 2.4 3.6-.4 1.2 3.5 3.4 1.6-1 3.6 1.5 3.3-2.9 2.3-.5 3.7-3.6.7-2.4 2.8-3.4-1.3-3.4 1.3-2.4-2.8-3.6-.7-.5-3.7-2.9-2.3 1.5-3.3-1-3.6 3.4-1.6 1.2-3.5 3.6.4L14 1.8z" fill="#D97706"/><circle cx="14" cy="14" r="9" fill="none" stroke="#FEF3C7" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="14" y="18.2" text-anchor="middle" fill="#FFFBEB" font-size="12.5" font-weight="800" font-family="sans-serif">स</text></svg>`;
+  }
+
+  function iconReddit(size = 16) {
+    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#FF5700"/><circle cx="12" cy="13.4" r="5.2" fill="#fff"/><circle cx="10.1" cy="12.9" r="1" fill="#FF5700"/><circle cx="13.9" cy="12.9" r="1" fill="#FF5700"/><path d="M9.8 15.4c.7.6 1.4.9 2.2.9s1.5-.3 2.2-.9" fill="none" stroke="#FF5700" stroke-width="1.2" stroke-linecap="round"/><path d="M12 8.2l1.2-3.2 2.8.7" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.7" cy="5.9" r="1.1" fill="#fff"/></svg>`;
+  }
+
+  function iconExternal(size = 13) {
+    return `<svg class="ic" viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.5 3.5H3.5v9h9v-3M9.5 2.5h4v4M13.5 2.5L7.5 8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
   function esc(str) {
@@ -68,8 +100,23 @@
     showToast._timer = setTimeout(() => el.classList.add('hidden'), 3200);
   }
 
+  function applyStaticTranslations() {
+    document.documentElement.lang = state.uiLang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    const searchInput = document.getElementById('global-search-input');
+    if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+    const searchBtn = document.getElementById('global-search-btn');
+    if (searchBtn) searchBtn.textContent = t('searchBtn');
+    const footerNote = document.getElementById('footer-note');
+    if (footerNote) footerNote.textContent = t('footerNote');
+    const langSel = document.getElementById('ui-lang-select');
+    if (langSel && langSel.value !== state.uiLang) langSel.value = state.uiLang;
+  }
+
   // ---- Static-host localStorage fallback engine ----
-  const LOCAL_KEY = 'sahinahi_static_store_v2';
+  const LOCAL_KEY = 'sahinahi_static_store_v3';
 
   function loadLocalStore() {
     const raw = localStorage.getItem(LOCAL_KEY);
@@ -155,7 +202,7 @@
     const body = options.body ? JSON.parse(options.body) : {};
 
     if (method === 'GET' && pathname === '/api/titles') {
-      let list = store.titles.map((t) => computeLocalMetrics(t, store.criticReviews, store.audienceReviews));
+      let list = store.titles.map((item) => computeLocalMetrics(item, store.criticReviews, store.audienceReviews));
       const q = (parsed.searchParams.get('q') || '').trim().toLowerCase();
       const lang = (parsed.searchParams.get('language') || '').trim().toLowerCase();
       const genre = (parsed.searchParams.get('genre') || '').trim().toLowerCase();
@@ -163,11 +210,11 @@
       const certified = parsed.searchParams.get('certified') === 'true';
       const sort = (parsed.searchParams.get('sort') || 'trending').toLowerCase();
 
-      if (q) list = list.filter((t) => [t.title, t.language, t.director, ...(t.cast || []), ...(t.genres || []), t.platform].join(' ').toLowerCase().includes(q));
-      if (lang && lang !== 'all') list = list.filter((t) => t.language.toLowerCase() === lang);
-      if (genre && genre !== 'all') list = list.filter((t) => t.genres.some((g) => g.toLowerCase() === genre));
-      if (type && type !== 'all') list = list.filter((t) => t.type === type);
-      if (certified) list = list.filter((t) => t.certifiedSahi);
+      if (q) list = list.filter((x) => [x.title, x.nativeTitle || '', x.language, x.director, ...(x.cast || []), ...(x.genres || []), x.platform].join(' ').toLowerCase().includes(q));
+      if (lang && lang !== 'all') list = list.filter((x) => x.language.toLowerCase() === lang);
+      if (genre && genre !== 'all') list = list.filter((x) => x.genres.some((g) => g.toLowerCase() === genre));
+      if (type && type !== 'all') list = list.filter((x) => x.type === type);
+      if (certified) list = list.filter((x) => x.certifiedSahi);
 
       list.sort((a, b) => {
         if (sort === 'newest') return String(b.releaseDate).localeCompare(String(a.releaseDate));
@@ -181,8 +228,8 @@
         titles: list,
         total: list.length,
         facets: {
-          languages: [...new Set(store.titles.map((t) => t.language))],
-          genres: [...new Set(store.titles.flatMap((t) => t.genres))].sort(),
+          languages: [...new Set(store.titles.map((x) => x.language))],
+          genres: [...new Set(store.titles.flatMap((x) => x.genres))].sort(),
         },
       };
     }
@@ -190,7 +237,7 @@
     const titleMatch = pathname.match(/^\/api\/titles\/([^/]+)$/);
     if (method === 'GET' && titleMatch) {
       const slug = decodeURIComponent(titleMatch[1]);
-      const title = store.titles.find((t) => t.slug === slug);
+      const title = store.titles.find((x) => x.slug === slug);
       if (!title) throw Object.assign(new Error('Title not found'), { status: 404 });
       return {
         title: computeLocalMetrics(title, store.criticReviews, store.audienceReviews),
@@ -204,7 +251,7 @@
       if (!u) return { user: null, reviews: [] };
       const reviews = store.audienceReviews
         .filter((r) => r.username === u.username)
-        .map((r) => ({ ...r, titleName: (store.titles.find((t) => t.slug === r.titleSlug) || {}).title || r.titleSlug }));
+        .map((r) => ({ ...r, titleName: (store.titles.find((x) => x.slug === r.titleSlug) || {}).title || r.titleSlug }));
       return { user: { username: u.username, displayName: u.displayName }, reviews };
     }
 
@@ -238,7 +285,7 @@
       if (!store.currentUser) throw Object.assign(new Error('Please sign in first.'), { status: 401 });
       const u = store.users.find((x) => x.username === store.currentUser);
       const slug = decodeURIComponent(postReviewMatch[1]);
-      const title = store.titles.find((t) => t.slug === slug);
+      const title = store.titles.find((x) => x.slug === slug);
       const now = new Date().toISOString();
       const idx = store.audienceReviews.findIndex((r) => r.titleSlug === slug && r.username === u.username);
       const item = {
@@ -264,7 +311,7 @@
     if (method === 'DELETE' && delReviewMatch) {
       const slug = decodeURIComponent(delReviewMatch[1]);
       const id = decodeURIComponent(delReviewMatch[2]);
-      const title = store.titles.find((t) => t.slug === slug);
+      const title = store.titles.find((x) => x.slug === slug);
       store.audienceReviews = store.audienceReviews.filter((r) => !(r.id === id && r.username === store.currentUser));
       saveLocalStore(store);
       return {
@@ -278,22 +325,51 @@
   }
 
   // ---- UI Rendering Helpers ----
-  function renderCard(t) {
-    const cIcon = t.criticVerdict === 'sahi' ? iconSahi(16) : iconNahi(16);
-    const aIcon = iconAudience(t.audienceVerdict, 16);
+  function renderTop10Card(item, rank) {
+    const cIcon = item.criticVerdict === 'sahi' ? iconSahi(16) : iconNahi(16);
+    const aIcon = iconAudience(item.audienceVerdict, 16);
+    const showNativePrimary = state.uiLang !== 'en' && item.nativeTitle;
     return `
-      <a href="#/title/${encodeURIComponent(t.slug)}" class="title-card" data-slug="${esc(t.slug)}">
-        <div class="poster-wrap">
-          <img src="${esc(t.posterUrl)}" alt="${esc(t.title)} poster" loading="lazy" />
-          ${t.certifiedSahi ? `<span class="poster-cert-seal">${iconCertified(13)} Certified Sahi</span>` : ''}
+      <a href="#/title/${encodeURIComponent(item.slug)}" class="top10-card" data-slug="${esc(item.slug)}">
+        <div class="top10-visual">
+          <span class="top10-rank" aria-hidden="true">${rank}</span>
+          <div class="top10-poster-box">
+            <img src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" loading="lazy" />
+            ${item.certifiedSahi ? `<span class="card-cert-wax" title="${esc(t('certifiedSahi'))}">${iconCertified(26)}</span>` : ''}
+          </div>
         </div>
         <div class="card-body">
           <div class="card-scores">
-            <span class="score-mini ${esc(t.criticVerdict)}" title="Critic SahiMeter">${cIcon} ${t.criticScore ?? '—'}%</span>
-            <span class="score-mini ${esc(t.audienceVerdict)}" title="Audience SahiMeter">${aIcon} ${t.audienceScore ?? '—'}%</span>
+            <span class="score-mini ${esc(item.criticVerdict)}" title="${esc(t('sahiMeter'))}">${cIcon} ${item.criticScore ?? '—'}%</span>
+            <span class="score-mini ${item.audienceVerdict === 'sahi' ? 'janta-sahi' : 'nahi'}" title="${esc(t('jantaMeter'))}">${aIcon} ${item.audienceScore ?? '—'}%</span>
           </div>
-          <h3 class="card-title">${esc(t.title)}</h3>
-          <div class="card-meta">${esc(t.language)} &middot; ${t.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(t.releaseDate).slice(0, 4))}</div>
+          ${item.nativeTitle ? `<div class="card-native">${esc(showNativePrimary ? item.title : item.nativeTitle)}</div>` : ''}
+          <h3 class="card-title">${esc(showNativePrimary ? item.nativeTitle : item.title)}</h3>
+          <div class="card-meta">${esc(item.language)} &middot; ${item.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(item.releaseDate).slice(0, 4))}</div>
+        </div>
+      </a>
+    `;
+  }
+
+  function renderCard(item) {
+    const cIcon = item.criticVerdict === 'sahi' ? iconSahi(16) : iconNahi(16);
+    const aIcon = iconAudience(item.audienceVerdict, 16);
+    const showNativePrimary = state.uiLang !== 'en' && item.nativeTitle;
+    return `
+      <a href="#/title/${encodeURIComponent(item.slug)}" class="title-card" data-slug="${esc(item.slug)}">
+        <div class="poster-wrap">
+          <img src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" loading="lazy" />
+          ${item.certifiedSahi ? `<span class="card-cert-wax" title="${esc(t('certifiedSahi'))}">${iconCertified(26)}</span>` : ''}
+          <span class="poster-lang-tag">${esc(item.nativeScript || item.language)}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-scores">
+            <span class="score-mini ${esc(item.criticVerdict)}" title="${esc(t('sahiMeter'))}">${cIcon} ${item.criticScore ?? '—'}%</span>
+            <span class="score-mini ${item.audienceVerdict === 'sahi' ? 'janta-sahi' : 'nahi'}" title="${esc(t('jantaMeter'))}">${aIcon} ${item.audienceScore ?? '—'}%</span>
+          </div>
+          ${item.nativeTitle ? `<div class="card-native">${esc(showNativePrimary ? item.title : item.nativeTitle)}</div>` : ''}
+          <h3 class="card-title">${esc(showNativePrimary ? item.nativeTitle : item.title)}</h3>
+          <div class="card-meta">${esc(item.language)} &middot; ${item.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(item.releaseDate).slice(0, 4))}</div>
         </div>
       </a>
     `;
@@ -304,14 +380,14 @@
     if (state.user) {
       el.innerHTML = `
         <button type="button" class="btn btn-outline btn-sm" id="open-profile-btn">@${esc(state.user.username)}</button>
-        <button type="button" class="btn btn-primary btn-sm" id="logout-btn">Sign Out</button>
+        <button type="button" class="btn btn-brand btn-sm" id="logout-btn">${esc(t('signOut'))}</button>
       `;
       document.getElementById('open-profile-btn').addEventListener('click', openProfileModal);
       document.getElementById('logout-btn').addEventListener('click', handleLogout);
     } else {
       el.innerHTML = `
-        <button type="button" class="btn btn-outline btn-sm" id="open-login-btn">Sign In</button>
-        <button type="button" class="btn btn-primary btn-sm" id="open-register-btn">Join</button>
+        <button type="button" class="btn btn-outline btn-sm" id="open-login-btn">${esc(t('signIn'))}</button>
+        <button type="button" class="btn btn-brand btn-sm" id="open-register-btn">${esc(t('join'))}</button>
       `;
       document.getElementById('open-login-btn').addEventListener('click', () => openAuthModal('login'));
       document.getElementById('open-register-btn').addEventListener('click', () => openAuthModal('register'));
@@ -324,54 +400,86 @@
     });
   }
 
-  function renderSpotlightContent(featured, idx) {
-    const s = featured[idx] || featured[0];
-    const cIcon = s.criticVerdict === 'sahi' ? iconSahi(22) : iconNahi(22);
-    const aIcon = iconAudience(s.audienceVerdict, 22);
+  function renderHeroMarquee(featured, idx) {
+    const count = featured.length;
+    const current = featured[idx] || featured[0];
+    const prevIdx = (idx - 1 + count) % count;
+    const nextIdx = (idx + 1) % count;
+    const prevItem = featured[prevIdx];
+    const nextItem = featured[nextIdx];
+
+    const cIcon = current.criticVerdict === 'sahi' ? iconSahi(26) : iconNahi(26);
+    const aIcon = iconAudience(current.audienceVerdict, 26);
+    const showNativePrimary = state.uiLang !== 'en' && current.nativeTitle;
+
     return `
-      <div class="spotlight-backdrop" style="background-image:url('${esc(s.posterUrl)}')"></div>
-      <div class="spotlight-scrim"></div>
-      <div class="spotlight-body">
-        <a href="#/title/${encodeURIComponent(s.slug)}">
-          <img class="spotlight-poster" src="${esc(s.posterUrl)}" alt="${esc(s.title)} poster" />
-        </a>
-        <div class="spotlight-copy">
-          <div class="spotlight-kicker">
-            <span class="pill pill-dark">${esc(s.language)} &middot; ${s.type === 'ott' ? 'OTT Series' : 'Feature Film'}</span>
-            ${s.certifiedSahi ? `<span class="pill pill-certified">${iconCertified(13)} Certified Sahi</span>` : ''}
+      <div class="hero-bg" style="background-image:url('${esc(current.posterUrl)}')"></div>
+      <div class="hero-scrim"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="marquee-kicker-row">
+            <span class="marquee-pill"><span class="live-dot"></span>${esc(t('nowShowing'))} &middot; #${current.trendingRank || idx + 1} ${esc(t('inIndia'))}</span>
+            <span class="pill pill-dark">${esc(current.language)} &middot; ${current.type === 'ott' ? esc(t('ottSeries')) : esc(t('featureFilm'))}</span>
+            ${current.certifiedSahi ? `<span class="pill pill-certified">${iconCertified(16)} ${esc(t('certifiedSahi'))}</span>` : ''}
           </div>
-          <h1 class="spotlight-title"><a href="#/title/${encodeURIComponent(s.slug)}">${esc(s.title)}</a></h1>
-          <div class="spotlight-meta">${esc(s.genres.join(' / '))} &middot; Dir. ${esc(s.director)} &middot; ${esc(String(s.releaseDate).slice(0, 4))}</div>
-          <p class="spotlight-consensus">${esc(s.consensus || s.synopsis)}</p>
-          <div class="spotlight-scores">
-            <div class="score-stat">
+          ${current.nativeTitle ? `<div class="hero-native-eyebrow">${esc(showNativePrimary ? current.title : current.nativeTitle)}</div>` : ''}
+          <h1 class="hero-title"><a href="#/title/${encodeURIComponent(current.slug)}">${esc(showNativePrimary ? current.nativeTitle : current.title)}</a></h1>
+          <div class="hero-meta">${esc(current.genres.join(' / '))} &middot; Dir. ${esc(current.director)} &middot; ${esc(String(current.releaseDate).slice(0, 4))} &middot; ${esc(current.platform)}</div>
+          <p class="hero-consensus">${esc(current.consensus || current.synopsis)}</p>
+          <div class="hero-meters">
+            <div class="hero-meter-card">
               ${cIcon}
               <div>
-                <span class="score-stat-num">${s.criticScore}%</span>
-                <span class="score-stat-lbl">Critics (${s.criticReviewCount})</span>
+                <span class="hero-meter-num">${current.criticScore}%</span>
+                <span class="hero-meter-lbl">${esc(t('sahiMeter'))} &middot; ${current.criticReviewCount} ${esc(t('critics'))}</span>
               </div>
             </div>
-            <div class="score-stat">
+            <div class="hero-meter-card">
               ${aIcon}
               <div>
-                <span class="score-stat-num">${s.audienceScore}%</span>
-                <span class="score-stat-lbl">Audience (${s.audienceReviewCount})</span>
+                <span class="hero-meter-num">${current.audienceScore}%</span>
+                <span class="hero-meter-lbl">${esc(t('jantaMeter'))} &middot; ${current.audienceReviewCount} ${esc(t('janta'))}</span>
               </div>
             </div>
           </div>
-          <a href="#/title/${encodeURIComponent(s.slug)}" class="btn btn-brand btn-sm">Read Reviews &amp; Rate</a>
+          <div class="hero-actions">
+            <a href="#/title/${encodeURIComponent(current.slug)}" class="btn btn-brand">${esc(t('readReviewsRate'))}</a>
+            <a href="#/browse" class="btn btn-outline">${esc(t('browseAll'))}</a>
+          </div>
+        </div>
+
+        <div class="hero-fan-wrap">
+          <div class="poster-fan">
+            <button type="button" class="fan-card fan-left" data-spot-idx="${prevIdx}" aria-label="Show ${esc(prevItem.title)}">
+              <img src="${esc(prevItem.posterUrl)}" alt="${esc(prevItem.title)}" />
+            </button>
+            <button type="button" class="fan-card fan-right" data-spot-idx="${nextIdx}" aria-label="Show ${esc(nextItem.title)}">
+              <img src="${esc(nextItem.posterUrl)}" alt="${esc(nextItem.title)}" />
+            </button>
+            <a href="#/title/${encodeURIComponent(current.slug)}" class="fan-card fan-main" aria-label="Open ${esc(current.title)}">
+              <img src="${esc(current.posterUrl)}" alt="${esc(current.title)} poster" />
+              ${current.certifiedSahi ? `<span class="fan-cert-overlay">${iconCertified(34)}</span>` : ''}
+            </a>
+          </div>
         </div>
       </div>
-      <div class="spotlight-thumbs">
-        ${featured
-          .map(
-            (item, i) => `
-          <button type="button" class="spotlight-thumb ${i === idx ? 'active' : ''}" data-spot-idx="${i}">
-            <img src="${esc(item.posterUrl)}" alt="" />
-            <span>${esc(item.title)}</span>
-          </button>`
-          )
-          .join('')}
+
+      <div class="hero-controls-bar">
+        <div class="hero-thumbs">
+          ${featured
+            .map(
+              (item, i) => `
+            <button type="button" class="hero-thumb ${i === idx ? 'active' : ''}" data-spot-idx="${i}">
+              <img src="${esc(item.posterUrl)}" alt="" />
+              <span>${esc(item.title)}</span>
+            </button>`
+            )
+            .join('')}
+        </div>
+        <div class="hero-nav-arrows">
+          <button type="button" class="icon-circle-btn" data-spot-idx="${prevIdx}" aria-label="Previous title">&larr;</button>
+          <button type="button" class="icon-circle-btn" data-spot-idx="${nextIdx}" aria-label="Next title">&rarr;</button>
+        </div>
       </div>
     `;
   }
@@ -384,80 +492,55 @@
     state.titles = data.titles;
     state.facets = data.facets;
 
-    const trending = data.titles.filter((t) => t.trendingRank !== null).slice(0, 8);
+    const top10 = data.titles.filter((x) => x.trendingRank !== null).slice(0, 10);
     const newReleases = [...data.titles]
-      .filter((t) => t.isNewRelease || String(t.releaseDate).startsWith('2024'))
+      .filter((x) => x.isNewRelease || String(x.releaseDate).startsWith('2024'))
       .sort((a, b) => String(b.releaseDate).localeCompare(String(a.releaseDate)))
       .slice(0, 8);
-    const certified = data.titles.filter((t) => t.certifiedSahi).slice(0, 8);
+    const certified = data.titles.filter((x) => x.certifiedSahi).slice(0, 8);
 
-    const featuredSlugs = ['laapataa-ladies', 'maharaja', 'manjummel-boys', '12th-fail'];
-    const featured = featuredSlugs.map((sl) => data.titles.find((t) => t.slug === sl)).filter(Boolean);
-    const spotlightList = featured.length ? featured : trending.slice(0, 4);
-
-    // Ranked sidebar: top Sahi + notable polarizing/Nahi so visitors see both meters right away
-    const sidebarSlugs = ['12th-fail', 'laapataa-ladies', 'manjummel-boys', 'maharaja', 'kalki-2898-ad', 'indian-2', 'adipurush'];
-    const sidebarItems = sidebarSlugs.map((sl) => data.titles.find((t) => t.slug === sl)).filter(Boolean);
+    const featuredSlugs = ['12th-fail', 'laapataa-ladies', 'maharaja', 'manjummel-boys', 'aavesham'];
+    const featured = featuredSlugs.map((sl) => data.titles.find((x) => x.slug === sl)).filter(Boolean);
+    const spotlightList = featured.length ? featured : top10.slice(0, 5);
 
     root.innerHTML = `
       <div class="container">
-        <section class="editorial-top">
-          <div class="spotlight-stage" id="spotlight-stage">
-            ${renderSpotlightContent(spotlightList, state.spotlightIdx % spotlightList.length)}
-          </div>
-
-          <aside class="ranked-sidebar" aria-label="SahiMeter Snapshot">
-            <div class="sidebar-head">
-              <h2>SahiMeter Snapshot</h2>
-              <a href="#/browse" class="section-link">All ${data.titles.length}</a>
-            </div>
-            <div class="ranked-list">
-              ${sidebarItems
-                .map(
-                  (t) => `
-                <a href="#/title/${encodeURIComponent(t.slug)}" class="ranked-row">
-                  <img src="${esc(t.posterUrl)}" alt="${esc(t.title)}" />
-                  <div class="ranked-info">
-                    <div class="ranked-name">${esc(t.title)}</div>
-                    <div class="ranked-sub">${esc(t.language)} &middot; ${t.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(t.releaseDate).slice(0, 4))}</div>
-                  </div>
-                  <span class="ranked-score ${esc(t.criticVerdict)}">
-                    ${t.criticVerdict === 'sahi' ? iconSahi(16) : iconNahi(16)} ${t.criticScore}%
-                  </span>
-                </a>`
-                )
-                .join('')}
-            </div>
-          </aside>
+        <section class="hero-marquee" id="hero-marquee">
+          ${renderHeroMarquee(spotlightList, state.spotlightIdx % spotlightList.length)}
         </section>
 
         <nav class="lang-bar" aria-label="Browse by language and format">
-          <a href="#/browse" class="chip active">All ${data.titles.length} Titles</a>
+          <a href="#/browse" class="chip active">${esc(t('allTitles'))} (${data.titles.length})</a>
           ${data.facets.languages
-            .map((l) => `<a href="#/browse?language=${encodeURIComponent(l)}" class="chip">${esc(l)}</a>`)
+            .map(
+              (lang) =>
+                `<a href="#/browse?language=${encodeURIComponent(lang)}" class="chip">${esc(lang)} <span class="chip-native">${esc(LANG_NATIVE_MAP[lang] || '')}</span></a>`
+            )
             .join('')}
-          <a href="#/browse?type=ott" class="chip">OTT Series</a>
-          <a href="#/browse?certified=true" class="chip chip-gold">${iconCertified(14)} Certified Sahi</a>
+          <a href="#/browse?type=ott" class="chip">${esc(t('ottSeries'))}</a>
+          <a href="#/browse?certified=true" class="chip chip-gold">${iconCertified(16)} ${esc(t('certifiedSahi'))}</a>
         </nav>
 
         <section class="section">
           <div class="section-header">
             <div>
-              <h2 class="section-title">Trending in India</h2>
-              <p class="section-subtitle">Most talked-about Bollywood, regional cinema, and OTT releases</p>
+              <h2 class="section-title">${esc(t('top10Title'))}</h2>
+              <p class="section-subtitle">${esc(t('top10Sub'))}</p>
             </div>
-            <a href="#/browse" class="section-link">View all &rarr;</a>
+            <a href="#/browse" class="section-link">${esc(t('viewAll'))} &rarr;</a>
           </div>
-          <div class="card-grid">${trending.map(renderCard).join('')}</div>
+          <div class="top10-rail">
+            ${top10.map((item, i) => renderTop10Card(item, i + 1)).join('')}
+          </div>
         </section>
 
         <section class="section">
           <div class="section-header">
             <div>
-              <h2 class="section-title">New Releases</h2>
-              <p class="section-subtitle">Recent 2024 theatrical and streaming premieres across India</p>
+              <h2 class="section-title">${esc(t('newReleasesTitle'))}</h2>
+              <p class="section-subtitle">${esc(t('newReleasesSub'))}</p>
             </div>
-            <a href="#/browse?sort=newest" class="section-link">View newest &rarr;</a>
+            <a href="#/browse?sort=newest" class="section-link">${esc(t('viewAll'))} &rarr;</a>
           </div>
           <div class="card-grid">${newReleases.map(renderCard).join('')}</div>
         </section>
@@ -465,28 +548,28 @@
         <section class="section">
           <div class="section-header">
             <div>
-              <h2 class="section-title">Certified Sahi</h2>
-              <p class="section-subtitle">Strictly awarded to titles with &ge;75% Critic Sahi across at least 6 critic reviews</p>
+              <h2 class="section-title">${esc(t('certifiedTitle'))}</h2>
+              <p class="section-subtitle">${esc(t('certifiedSub'))}</p>
             </div>
-            <a href="#/browse?certified=true" class="section-link">See all certified &rarr;</a>
+            <a href="#/browse?certified=true" class="section-link">${esc(t('viewAll'))} &rarr;</a>
           </div>
           <div class="card-grid">${certified.map(renderCard).join('')}</div>
         </section>
       </div>
     `;
 
-    function bindSpotlightThumbs() {
-      const stage = document.getElementById('spotlight-stage');
+    function bindHeroControls() {
+      const stage = document.getElementById('hero-marquee');
       if (!stage) return;
       stage.querySelectorAll('[data-spot-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.spotlightIdx = Number(btn.dataset.spotIdx) || 0;
-          stage.innerHTML = renderSpotlightContent(spotlightList, state.spotlightIdx);
-          bindSpotlightThumbs();
+          stage.innerHTML = renderHeroMarquee(spotlightList, state.spotlightIdx);
+          bindHeroControls();
         });
       });
     }
-    bindSpotlightThumbs();
+    bindHeroControls();
   }
 
   async function renderBrowse(queryParams) {
@@ -519,21 +602,21 @@
 
     const root = document.getElementById('app-root');
     const heading = state.filters.certified
-      ? 'Certified Sahi Titles'
+      ? t('certifiedTitle')
       : state.filters.type === 'ott'
-      ? 'Indian OTT Shows'
+      ? t('navOtt')
       : state.filters.type === 'movie'
-      ? 'Indian Feature Films'
+      ? t('navMovies')
       : state.filters.language !== 'All'
-      ? `${state.filters.language} Cinema & OTT`
-      : 'Explore Indian Cinema & OTT';
+      ? `${state.filters.language} ${LANG_NATIVE_MAP[state.filters.language] || ''}`
+      : t('browseAll');
 
     root.innerHTML = `
       <div class="container">
         <div class="section-header">
           <div>
             <h1 class="section-title">${esc(heading)}</h1>
-            <p class="section-subtitle">Filter by regional language, genre, format, or Certified Sahi status</p>
+            <p class="section-subtitle">${esc(t('top10Sub'))}</p>
           </div>
         </div>
 
@@ -542,13 +625,13 @@
             ${['All', ...data.facets.languages]
               .map(
                 (lang) =>
-                  `<button type="button" class="chip ${state.filters.language.toLowerCase() === lang.toLowerCase() ? 'active' : ''}" data-lang="${esc(lang)}">${esc(lang)}</button>`
+                  `<button type="button" class="chip ${state.filters.language.toLowerCase() === lang.toLowerCase() ? 'active' : ''}" data-lang="${esc(lang)}">${esc(lang === 'All' ? t('all') : lang)}${LANG_NATIVE_MAP[lang] ? ` <span class="chip-native">${esc(LANG_NATIVE_MAP[lang])}</span>` : ''}</button>`
               )
               .join('')}
           </div>
 
           <div class="filter-controls">
-            <input type="search" id="browse-search" placeholder="Filter by title, cast, director..." value="${esc(state.filters.q)}" aria-label="Filter text" />
+            <input type="search" id="browse-search" placeholder="${esc(t('searchPlaceholder'))}" value="${esc(state.filters.q)}" aria-label="Filter text" />
 
             <select id="filter-genre" aria-label="Filter by genre">
               <option value="All">All Genres</option>
@@ -565,15 +648,15 @@
 
             <select id="filter-sort" aria-label="Sort titles">
               <option value="trending" ${state.filters.sort === 'trending' ? 'selected' : ''}>Sort: Trending</option>
-              <option value="critic" ${state.filters.sort === 'critic' ? 'selected' : ''}>Sort: Critic Sahi%</option>
-              <option value="audience" ${state.filters.sort === 'audience' ? 'selected' : ''}>Sort: Audience Sahi%</option>
+              <option value="critic" ${state.filters.sort === 'critic' ? 'selected' : ''}>Sort: Sahi-Meter %</option>
+              <option value="audience" ${state.filters.sort === 'audience' ? 'selected' : ''}>Sort: Janta-Meter %</option>
               <option value="newest" ${state.filters.sort === 'newest' ? 'selected' : ''}>Sort: Newest</option>
               <option value="title" ${state.filters.sort === 'title' ? 'selected' : ''}>Sort: A–Z</option>
             </select>
 
             <label class="toggle-label">
               <input type="checkbox" id="filter-certified" ${state.filters.certified ? 'checked' : ''} />
-              ${iconCertified(14)} Certified Sahi Only
+              ${iconCertified(16)} ${esc(t('certifiedSahi'))}
             </label>
 
             <span class="result-count">${data.total} ${data.total === 1 ? 'title' : 'titles'}</span>
@@ -586,7 +669,7 @@
             : `<div class="empty-state">
                  <h3>No titles match those filters</h3>
                  <p>Try clearing your search or switching languages.</p>
-                 <button type="button" class="btn btn-primary btn-sm" id="reset-filters-btn">Reset Filters</button>
+                 <button type="button" class="btn btn-brand btn-sm" id="reset-filters-btn">Reset Filters</button>
                </div>`
         }
       </div>
@@ -637,25 +720,28 @@
     try {
       data = await apiRequest(`/api/titles/${encodeURIComponent(slug)}`);
     } catch {
-      root.innerHTML = `<div class="container"><div class="empty-state"><h2>Title not found</h2><a href="#/" class="btn btn-primary btn-sm">Back to Home</a></div></div>`;
+      root.innerHTML = `<div class="container"><div class="empty-state"><h2>Title not found</h2><a href="#/" class="btn btn-brand btn-sm">Back to Home</a></div></div>`;
       return;
     }
 
-    const { title: t, criticReviews, audienceReviews } = data;
+    const { title: item, criticReviews, audienceReviews } = data;
     let currentAudienceReviews = audienceReviews;
     const myReview = state.user ? currentAudienceReviews.find((r) => r.username === state.user.username) : null;
     state.selectedVerdict = myReview ? myReview.verdict : 'sahi';
     state.reviewFilter = { critic: 'all', audience: 'all' };
 
-    const cVerdictText = t.criticVerdict === 'sahi' ? 'Sahi (Fresh)' : 'Nahi (Rotten)';
-    const aVerdictText = t.audienceVerdict === 'sahi' ? 'Sahi (Fresh)' : 'Nahi (Rotten)';
+    const cVerdictText = item.criticVerdict === 'sahi' ? `${t('sahi')} (Fresh)` : `${t('nahi')} (Rotten)`;
+    const aVerdictText = item.audienceVerdict === 'sahi' ? `${t('sahi')} (Fresh)` : `${t('nahi')} (Rotten)`;
+    const showNativePrimary = state.uiLang !== 'en' && item.nativeTitle;
 
-    const castProfiles = (t.castProfiles && t.castProfiles.length)
-      ? t.castProfiles
+    const castProfiles = (item.castProfiles && item.castProfiles.length)
+      ? item.castProfiles
       : [
-          { name: t.director, role: t.type === 'ott' ? 'Creator' : 'Director', photoUrl: null },
-          ...(t.cast || []).map((name) => ({ name, role: 'Cast', photoUrl: null })),
+          { name: item.director, role: item.type === 'ott' ? 'Creator' : 'Director', photoUrl: null },
+          ...(item.cast || []).map((name) => ({ name, role: 'Cast', photoUrl: null })),
         ];
+
+    const redditPulse = Array.isArray(item.redditPulse) ? item.redditPulse : [];
 
     function renderCriticList(filter) {
       const list = filter === 'all' ? criticReviews : criticReviews.filter((r) => r.verdict === filter);
@@ -663,15 +749,26 @@
       return list
         .map(
           (r) => `
-          <div class="review-item">
+          <div class="review-item ${r.verified ? 'verified-press' : ''}">
             <div class="review-head">
               <div>
                 <div class="review-author">${esc(r.author)}</div>
                 <div class="review-outlet">${esc(r.outlet)} &middot; ${esc(formatDate(r.createdAt))}</div>
               </div>
-              <span class="pill ${r.verdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${r.verdict === 'sahi' ? `${iconSahi(13)} Sahi` : `${iconNahi(13)} Nahi`}</span>
+              <span class="pill ${r.verdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${r.verdict === 'sahi' ? `${iconSahi(14)} ${esc(t('sahi'))}` : `${iconNahi(14)} ${esc(t('nahi'))}`}</span>
             </div>
             <p class="review-text">&ldquo;${esc(r.text)}&rdquo;</p>
+            <div class="review-foot">
+              <div class="chip-row">
+                ${r.rating ? `<span class="review-rating-tag">Score: ${esc(r.rating)}</span>` : ''}
+                ${r.verified ? `<span class="pill pill-verified">${esc(t('verifiedPress'))}</span>` : ''}
+              </div>
+              ${
+                r.sourceUrl
+                  ? `<a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="external-source-link">${esc(t('readFullReview'))} ${iconExternal(12)}</a>`
+                  : ''
+              }
+            </div>
           </div>`
         )
         .join('');
@@ -689,7 +786,7 @@
                 <div class="review-author">${esc(r.displayName)} <span class="review-outlet">@${esc(r.username)}</span></div>
                 <div class="review-outlet">${esc(formatDate(r.createdAt))}</div>
               </div>
-              <span class="pill ${r.verdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${r.verdict === 'sahi' ? `${iconSahi(13)} Sahi` : `${iconNahi(13)} Nahi`}</span>
+              <span class="pill ${r.verdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${r.verdict === 'sahi' ? `${iconAudience('sahi', 14)} ${esc(t('sahi'))}` : `${iconAudience('nahi', 14)} ${esc(t('nahi'))}`}</span>
             </div>
             <p class="review-text">${esc(r.text)}</p>
           </div>`
@@ -699,72 +796,74 @@
 
     root.innerHTML = `
       <div class="container">
-        <a href="#/browse" class="back-link">&larr; Back to Catalog</a>
+        <a href="#/browse" class="back-link">&larr; ${esc(t('backToCatalog'))}</a>
 
         <article class="detail-banner">
-          <div class="detail-banner-bg" style="background-image:url('${esc(t.posterUrl)}')"></div>
+          <div class="detail-banner-bg" style="background-image:url('${esc(item.posterUrl)}')"></div>
           <div class="detail-banner-scrim"></div>
           <div class="detail-hero">
             <div class="detail-poster">
-              <img src="${esc(t.posterUrl)}" alt="${esc(t.title)} poster" />
+              <img src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" />
+              ${item.certifiedSahi ? `<span class="fan-cert-overlay">${iconCertified(38)}</span>` : ''}
             </div>
 
             <div>
               <div class="detail-badges">
-                <span class="pill pill-dark">${esc(t.language)} (${esc(t.nativeScript)})</span>
-                <span class="pill pill-dark">${t.type === 'ott' ? 'OTT Series' : 'Feature Film'}</span>
-                ${t.certifiedSahi ? `<span class="pill pill-certified" data-testid="certified-badge">${iconCertified(14)} Certified Sahi</span>` : ''}
+                <span class="pill pill-dark">${esc(item.language)} (${esc(item.nativeScript)})</span>
+                <span class="pill pill-dark">${item.type === 'ott' ? esc(t('ottSeries')) : esc(t('featureFilm'))}</span>
+                ${item.certifiedSahi ? `<span class="pill pill-certified" data-testid="certified-badge">${iconCertified(16)} ${esc(t('certifiedSahi'))}</span>` : ''}
               </div>
 
-              <h1 class="detail-title">${esc(t.title)}</h1>
+              ${item.nativeTitle ? `<div class="detail-native">${esc(showNativePrimary ? item.title : item.nativeTitle)}</div>` : ''}
+              <h1 class="detail-title">${esc(showNativePrimary ? item.nativeTitle : item.title)}</h1>
               <div class="detail-submeta">
-                Released ${esc(formatDate(t.releaseDate))} &middot; ${esc(t.runtime)} &middot; ${esc(t.genres.join(', '))}
+                ${esc(formatDate(item.releaseDate))} &middot; ${esc(item.runtime)} &middot; ${esc(item.genres.join(', '))}
               </div>
 
               ${
-                t.consensus
+                item.consensus
                   ? `<div class="consensus-box">
-                       <div class="consensus-label">Critics Consensus</div>
-                       <p class="consensus-text">${esc(t.consensus)}</p>
+                       <div class="consensus-label">${esc(t('criticsConsensus'))}</div>
+                       <p class="consensus-text">${esc(item.consensus)}</p>
                      </div>`
                   : ''
               }
 
-              <p class="detail-synopsis">${esc(t.synopsis)}</p>
+              <p class="detail-synopsis">${esc(item.synopsis)}</p>
 
               <div class="scoreboard">
                 <div class="meter-box">
                   <div class="meter-header">
-                    <span class="meter-label">Critic SahiMeter</span>
-                    <span class="pill ${t.criticVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${cVerdictText}</span>
+                    <span class="meter-label">${esc(t('sahiMeter'))}</span>
+                    <span class="pill ${item.criticVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${esc(cVerdictText)}</span>
                   </div>
-                  <div class="meter-value ${esc(t.criticVerdict)}" id="critic-score-value">
-                    ${t.criticVerdict === 'sahi' ? iconSahi(28) : iconNahi(28)}
-                    <span>${t.criticScore ?? '—'}%</span>
+                  <div class="meter-value ${esc(item.criticVerdict)}" id="critic-score-value">
+                    ${item.criticVerdict === 'sahi' ? iconSahi(30) : iconNahi(30)}
+                    <span>${item.criticScore ?? '—'}%</span>
                   </div>
-                  <div class="meter-bar"><div class="meter-fill ${esc(t.criticVerdict)}" style="width:${t.criticScore ?? 0}%"></div></div>
-                  <div class="meter-sub">${t.criticSahiCount} Sahi of ${t.criticReviewCount} critic reviews${t.certifiedSahi ? ' &middot; Certified Sahi' : ''}</div>
+                  <div class="meter-bar"><div class="meter-fill ${esc(item.criticVerdict)}" style="width:${item.criticScore ?? 0}%"></div></div>
+                  <div class="meter-sub">${item.criticSahiCount} ${esc(t('sahi'))} / ${item.criticReviewCount} ${esc(t('critics'))}${item.certifiedSahi ? ` &middot; ${esc(t('certifiedSahi'))}` : ''}</div>
                 </div>
 
                 <div class="meter-box">
                   <div class="meter-header">
-                    <span class="meter-label">Audience SahiMeter</span>
-                    <span class="pill ${t.audienceVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}" id="audience-verdict-pill">${aVerdictText}</span>
+                    <span class="meter-label">${esc(t('jantaMeter'))}</span>
+                    <span class="pill ${item.audienceVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}" id="audience-verdict-pill">${esc(aVerdictText)}</span>
                   </div>
-                  <div class="meter-value ${esc(t.audienceVerdict)}" id="audience-score-value">
-                    ${iconAudience(t.audienceVerdict, 28)}
-                    <span>${t.audienceScore ?? '—'}%</span>
+                  <div class="meter-value ${esc(item.audienceVerdict)}" id="audience-score-value">
+                    ${iconAudience(item.audienceVerdict, 30)}
+                    <span>${item.audienceScore ?? '—'}%</span>
                   </div>
-                  <div class="meter-bar"><div class="meter-fill ${esc(t.audienceVerdict)}" id="audience-meter-fill" style="width:${t.audienceScore ?? 0}%"></div></div>
-                  <div class="meter-sub" id="audience-score-sub">${t.audienceSahiCount} Sahi of ${t.audienceReviewCount} audience ratings</div>
+                  <div class="meter-bar"><div class="meter-fill ${esc(item.audienceVerdict)}" id="audience-meter-fill" style="width:${item.audienceScore ?? 0}%"></div></div>
+                  <div class="meter-sub" id="audience-score-sub">${item.audienceSahiCount} ${esc(t('sahi'))} / ${item.audienceReviewCount} ${esc(t('janta'))}</div>
                 </div>
               </div>
 
               <div class="detail-facts">
-                <div><span class="fact-label">Director / Creator</span>${esc(t.director)}</div>
-                <div><span class="fact-label">Language</span>${esc(t.language)}</div>
-                <div><span class="fact-label">Release Date</span>${esc(formatDate(t.releaseDate))}</div>
-                <div><span class="fact-label">Where to Watch</span>${esc(t.platform)}</div>
+                <div><span class="fact-label">${esc(t('directorCreator'))}</span>${esc(item.director)}</div>
+                <div><span class="fact-label">${esc(t('language'))}</span>${esc(item.language)}</div>
+                <div><span class="fact-label">${esc(t('releaseDate'))}</span>${esc(formatDate(item.releaseDate))}</div>
+                <div><span class="fact-label">${esc(t('whereToWatch'))}</span>${esc(item.platform)}</div>
               </div>
             </div>
           </div>
@@ -772,7 +871,7 @@
 
         <section class="cast-section" aria-label="Cast and Crew">
           <div class="section-header">
-            <h2 class="section-title">Cast &amp; Crew</h2>
+            <h2 class="section-title">${esc(t('castCrew'))}</h2>
           </div>
           <div class="cast-grid">
             ${castProfiles
@@ -792,38 +891,65 @@
           </div>
         </section>
 
+        ${
+          redditPulse.length
+            ? `<section class="reddit-panel" aria-label="Reddit Community Pulse">
+                <div class="panel-head" style="margin-bottom:4px;">
+                  <h2>${iconReddit(20)} ${esc(t('redditPulseTitle'))}</h2>
+                  <span class="pill pill-dark">${redditPulse.length} ${redditPulse.length === 1 ? 'Community Board' : 'Community Boards'}</span>
+                </div>
+                <p class="section-subtitle" style="margin:0;">${esc(t('redditPulseSub'))}</p>
+                <div class="reddit-grid">
+                  ${redditPulse
+                    .map(
+                      (rp) => `
+                    <div class="reddit-card">
+                      <div class="reddit-head">
+                        <span class="subreddit-badge">${iconReddit(15)} ${esc(rp.subreddit)}</span>
+                        <span class="pill ${rp.sentiment === 'sahi' ? 'pill-sahi' : rp.sentiment === 'nahi' ? 'pill-nahi' : 'pill-mixed'}">${esc(rp.tag)}</span>
+                      </div>
+                      <p class="reddit-summary">${esc(rp.summary)}</p>
+                      <a href="${esc(rp.url)}" target="_blank" rel="noopener noreferrer" class="external-source-link">${esc(t('openThread'))} ${iconExternal(12)}</a>
+                    </div>`
+                    )
+                    .join('')}
+                </div>
+              </section>`
+            : ''
+        }
+
         <section class="panel" id="rate-panel">
           <div class="panel-head">
-            <h2>${myReview ? 'Update Your Sahi / Nahi Rating' : 'Rate This Title'}</h2>
+            <h2>${myReview ? esc(t('updateRating')) : esc(t('rateThisTitle'))}</h2>
           </div>
           ${
             state.user
               ? `<form id="review-form">
                   <div class="verdict-picker">
                     <button type="button" class="verdict-option ${state.selectedVerdict === 'sahi' ? 'selected-sahi' : ''}" data-verdict="sahi">
-                      ${iconSahi(22)}
-                      <span>SAHI<small>Fresh / Recommend</small></span>
+                      ${iconSahi(24)}
+                      <span>${esc(t('sahi').toUpperCase())}<small>${esc(t('sahiDesc'))}</small></span>
                     </button>
                     <button type="button" class="verdict-option ${state.selectedVerdict === 'nahi' ? 'selected-nahi' : ''}" data-verdict="nahi">
-                      ${iconNahi(22)}
-                      <span>NAHI<small>Rotten / Skip</small></span>
+                      ${iconNahi(24)}
+                      <span>${esc(t('nahi').toUpperCase())}<small>${esc(t('nahiDesc'))}</small></span>
                     </button>
                   </div>
                   <label class="sr-only" for="review-text-input">Short review</label>
-                  <textarea id="review-text-input" class="review-textarea" maxlength="500" placeholder="Share a short review (optional, up to 500 characters)...">${esc(myReview ? myReview.text : '')}</textarea>
+                  <textarea id="review-text-input" class="review-textarea" maxlength="500" placeholder="Share your take on ${esc(item.title)} (optional, up to 500 characters)...">${esc(myReview ? myReview.text : '')}</textarea>
                   <div class="review-form-actions">
                     <div class="chip-row">
-                      <button type="submit" class="btn btn-brand">${myReview ? 'Update Rating' : 'Submit Rating'}</button>
-                      ${myReview ? `<button type="button" class="btn btn-outline" id="delete-review-btn" data-id="${esc(myReview.id)}">Delete My Review</button>` : ''}
+                      <button type="submit" class="btn btn-brand">${myReview ? esc(t('saveChanges')) : esc(t('submitRating'))}</button>
+                      ${myReview ? `<button type="button" class="btn btn-outline" id="delete-review-btn" data-id="${esc(myReview.id)}">${esc(t('deleteReview'))}</button>` : ''}
                     </div>
                     <span class="review-outlet">Signed in as <strong>${esc(state.user.displayName)}</strong> (@${esc(state.user.username)})</span>
                   </div>
                 </form>`
-              : `<p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">Sign in or create an account to mark <strong>${esc(t.title)}</strong> as Sahi or Nahi and update the live Audience SahiMeter.</p>
+              : `<p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">Sign in or try the instant demo account to mark <strong>${esc(item.title)}</strong> as Sahi or Nahi and recalculate the live Janta-Meter.</p>
                  <div class="chip-row">
-                   <button type="button" class="btn btn-sahi" id="inline-demo-signin-btn">Try Instant Demo (@cinephile)</button>
-                   <button type="button" class="btn btn-primary" id="inline-signin-btn">Sign In</button>
-                   <button type="button" class="btn btn-outline" id="inline-register-btn">Create Account</button>
+                   <button type="button" class="btn btn-brand" id="inline-demo-signin-btn">${esc(t('tryDemo'))}</button>
+                   <button type="button" class="btn btn-outline" id="inline-signin-btn">${esc(t('signIn'))}</button>
+                   <button type="button" class="btn btn-outline" id="inline-register-btn">${esc(t('join'))}</button>
                  </div>`
           }
         </section>
@@ -831,11 +957,11 @@
         <div class="detail-grid">
           <section class="panel">
             <div class="panel-head">
-              <h2>Critic Reviews (${criticReviews.length})</h2>
+              <h2>${esc(t('criticReviews'))} (${criticReviews.length})</h2>
               <div class="chip-row" id="critic-filter-tabs">
-                <button type="button" class="chip active" data-cf="all">All</button>
-                <button type="button" class="chip" data-cf="sahi">Sahi</button>
-                <button type="button" class="chip" data-cf="nahi">Nahi</button>
+                <button type="button" class="chip active" data-cf="all">${esc(t('all'))}</button>
+                <button type="button" class="chip" data-cf="sahi">${esc(t('sahi'))}</button>
+                <button type="button" class="chip" data-cf="nahi">${esc(t('nahi'))}</button>
               </div>
             </div>
             <div class="review-list" id="critic-reviews-list">${renderCriticList('all')}</div>
@@ -843,11 +969,11 @@
 
           <section class="panel">
             <div class="panel-head">
-              <h2>Audience Reviews (<span id="audience-count-heading">${currentAudienceReviews.length}</span>)</h2>
+              <h2>${esc(t('audienceReviews'))} (<span id="audience-count-heading">${currentAudienceReviews.length}</span>)</h2>
               <div class="chip-row" id="audience-filter-tabs">
-                <button type="button" class="chip active" data-af="all">All</button>
-                <button type="button" class="chip" data-af="sahi">Sahi</button>
-                <button type="button" class="chip" data-af="nahi">Nahi</button>
+                <button type="button" class="chip active" data-af="all">${esc(t('all'))}</button>
+                <button type="button" class="chip" data-af="sahi">${esc(t('sahi'))}</button>
+                <button type="button" class="chip" data-af="nahi">${esc(t('nahi'))}</button>
               </div>
             </div>
             <div class="review-list" id="audience-reviews-list">${renderAudienceList(currentAudienceReviews, 'all')}</div>
@@ -856,7 +982,6 @@
       </div>
     `;
 
-    // Review filter tabs
     root.querySelectorAll('[data-cf]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.reviewFilter.critic = btn.dataset.cf;
@@ -873,7 +998,6 @@
       });
     });
 
-    // Auth & Rating bindings
     const inlineDemo = document.getElementById('inline-demo-signin-btn');
     if (inlineDemo) inlineDemo.addEventListener('click', handleDemoLogin);
     const inlineSignIn = document.getElementById('inline-signin-btn');
@@ -891,12 +1015,12 @@
       const listEl = document.getElementById('audience-reviews-list');
 
       valEl.className = `meter-value ${updatedTitle.audienceVerdict}`;
-      valEl.innerHTML = `${iconAudience(updatedTitle.audienceVerdict, 28)}<span>${updatedTitle.audienceScore ?? '—'}%</span>`;
+      valEl.innerHTML = `${iconAudience(updatedTitle.audienceVerdict, 30)}<span>${updatedTitle.audienceScore ?? '—'}%</span>`;
       pillEl.className = `pill ${updatedTitle.audienceVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}`;
-      pillEl.textContent = updatedTitle.audienceVerdict === 'sahi' ? 'Sahi (Fresh)' : 'Nahi (Rotten)';
+      pillEl.textContent = updatedTitle.audienceVerdict === 'sahi' ? `${t('sahi')} (Fresh)` : `${t('nahi')} (Rotten)`;
       fillEl.className = `meter-fill ${updatedTitle.audienceVerdict}`;
       fillEl.style.width = `${updatedTitle.audienceScore ?? 0}%`;
-      subEl.textContent = `${updatedTitle.audienceSahiCount} Sahi of ${updatedTitle.audienceReviewCount} audience ratings`;
+      subEl.textContent = `${updatedTitle.audienceSahiCount} ${t('sahi')} / ${updatedTitle.audienceReviewCount} ${t('janta')}`;
       countEl.textContent = String(updatedReviews.length);
       listEl.innerHTML = renderAudienceList(updatedReviews, state.reviewFilter.audience);
     }
@@ -919,14 +1043,14 @@
         e.preventDefault();
         const text = document.getElementById('review-text-input').value.trim();
         try {
-          const resp = await apiRequest(`/api/titles/${encodeURIComponent(t.slug)}/reviews`, {
+          const resp = await apiRequest(`/api/titles/${encodeURIComponent(item.slug)}/reviews`, {
             method: 'POST',
             body: JSON.stringify({ verdict: state.selectedVerdict, text }),
           });
           applyUpdatedAudience(resp.title, resp.audienceReviews);
-          showToast(`Saved your ${state.selectedVerdict === 'sahi' ? 'Sahi' : 'Nahi'} rating — Audience SahiMeter is now ${resp.title.audienceScore}%`);
+          showToast(`Saved ${state.selectedVerdict === 'sahi' ? 'Sahi' : 'Nahi'} rating — Janta-Meter is now ${resp.title.audienceScore}%`);
           await refreshAuth();
-          await renderTitleDetail(t.slug);
+          await renderTitleDetail(item.slug);
         } catch (err) {
           showToast(err.message || 'Could not save review');
         }
@@ -936,11 +1060,11 @@
       if (delBtn) {
         delBtn.addEventListener('click', async () => {
           try {
-            const resp = await apiRequest(`/api/titles/${encodeURIComponent(t.slug)}/reviews/${encodeURIComponent(delBtn.dataset.id)}`, { method: 'DELETE' });
+            const resp = await apiRequest(`/api/titles/${encodeURIComponent(item.slug)}/reviews/${encodeURIComponent(delBtn.dataset.id)}`, { method: 'DELETE' });
             applyUpdatedAudience(resp.title, resp.audienceReviews);
             showToast('Your review was deleted.');
             await refreshAuth();
-            await renderTitleDetail(t.slug);
+            await renderTitleDetail(item.slug);
           } catch (err) {
             showToast(err.message || 'Could not delete review');
           }
@@ -949,7 +1073,7 @@
     }
   }
 
-  // ---- Auth & Profile Modals ----
+  // ---- Modals ----
   function openAuthModal(tab) {
     state.authTab = tab || 'login';
     const modal = document.getElementById('auth-modal');
@@ -966,7 +1090,7 @@
 
     if (state.authTab === 'register') {
       title.textContent = 'Create your SahiNahi account';
-      hint.textContent = 'Rate Indian movies and OTT shows as Sahi or Nahi and shape live scores.';
+      hint.textContent = 'Rate Indian movies and OTT shows as Sahi or Nahi and update live Janta-Meter scores.';
       displayWrap.classList.remove('hidden');
       submitBtn.textContent = 'Create Account';
     } else {
@@ -999,13 +1123,13 @@
                   <a href="#/title/${encodeURIComponent(r.titleSlug)}" class="review-item profile-review-link">
                     <div class="review-head">
                       <span class="review-author">${esc(r.titleName)}</span>
-                      <span class="pill ${r.verdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${r.verdict === 'sahi' ? `${iconSahi(13)} Sahi` : `${iconNahi(13)} Nahi`}</span>
+                      <span class="pill ${r.verdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${r.verdict === 'sahi' ? `${iconSahi(14)} ${esc(t('sahi'))}` : `${iconNahi(14)} ${esc(t('nahi'))}`}</span>
                     </div>
                     <p class="review-text">${esc(r.text)}</p>
                   </a>`
                 )
                 .join('')
-            : '<div class="empty-state">You have not rated any titles yet. Open any movie or OTT show to rate it Sahi or Nahi.</div>'
+            : '<div class="empty-state">You have not rated any titles yet. Open any movie or OTT show to cast your Sahi or Nahi verdict.</div>'
         }
       </div>
     `;
@@ -1072,14 +1196,14 @@
           } else {
             dropdown.innerHTML = hits
               .map(
-                (t) => `
-              <a href="#/title/${encodeURIComponent(t.slug)}" class="search-item">
-                <img src="${esc(t.posterUrl)}" alt="" />
+                (item) => `
+              <a href="#/title/${encodeURIComponent(item.slug)}" class="search-item">
+                <img src="${esc(item.posterUrl)}" alt="" />
                 <div class="search-item-info">
-                  <div class="search-item-title">${esc(t.title)}</div>
-                  <div class="search-item-meta">${esc(t.language)} &middot; ${t.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(t.releaseDate).slice(0, 4))}</div>
+                  <div class="search-item-title">${esc(item.title)} ${item.nativeTitle ? `<span class="search-item-meta">&middot; ${esc(item.nativeTitle)}</span>` : ''}</div>
+                  <div class="search-item-meta">${esc(item.language)} &middot; ${item.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(item.releaseDate).slice(0, 4))}</div>
                 </div>
-                <span class="search-item-score">${t.criticVerdict === 'sahi' ? iconSahi(15) : iconNahi(15)} ${t.criticScore}%</span>
+                <span class="search-item-score">${item.criticVerdict === 'sahi' ? iconSahi(15) : iconNahi(15)} ${item.criticScore}%</span>
               </a>`
               )
               .join('');
@@ -1124,6 +1248,20 @@
       window.location.hash = q ? `#/browse?q=${encodeURIComponent(q)}` : '#/browse';
     });
 
+    const langSelect = document.getElementById('ui-lang-select');
+    if (langSelect) {
+      langSelect.value = state.uiLang;
+      langSelect.addEventListener('change', async () => {
+        state.uiLang = langSelect.value || 'en';
+        localStorage.setItem(UI_LANG_KEY, state.uiLang);
+        applyStaticTranslations();
+        renderAuthControls();
+        await route();
+        const chosen = (I18N.UI_LANGS || []).find((x) => x.code === state.uiLang);
+        showToast(`Language switched to ${chosen ? chosen.native : state.uiLang}`);
+      });
+    }
+
     initInstantSearch();
 
     document.getElementById('auth-modal-close').addEventListener('click', closeAuthModal);
@@ -1137,6 +1275,17 @@
     document.getElementById('profile-modal').addEventListener('click', (e) => {
       if (e.target.id === 'profile-modal') document.getElementById('profile-modal').classList.add('hidden');
     });
+
+    const howModal = document.getElementById('how-modal');
+    const openHowBtn = document.getElementById('open-how-btn');
+    const closeHowBtn = document.getElementById('how-modal-close');
+    if (openHowBtn && howModal) {
+      openHowBtn.addEventListener('click', () => howModal.classList.remove('hidden'));
+      closeHowBtn.addEventListener('click', () => howModal.classList.add('hidden'));
+      howModal.addEventListener('click', (e) => {
+        if (e.target.id === 'how-modal') howModal.classList.add('hidden');
+      });
+    }
 
     document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
       btn.addEventListener('click', () => openAuthModal(btn.dataset.authTab));
@@ -1171,6 +1320,7 @@
   }
 
   async function boot() {
+    applyStaticTranslations();
     initEvents();
     await refreshAuth();
     await route();

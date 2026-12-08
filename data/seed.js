@@ -1,6 +1,7 @@
 'use strict';
 
-const { CRITICS_CONSENSUS, SPECIFIC_CRITIC_LEAD } = require('./consensus');
+const { CRITICS_CONSENSUS } = require('./consensus');
+const { NATIVE_TITLES, REAL_CRITIC_REVIEWS, REDDIT_PULSE, REAL_AUDIENCE_TEXT } = require('./real-reviews');
 
 const TITLES = [
   {
@@ -492,46 +493,64 @@ function buildSeedState() {
   const audienceReviews = [];
 
   TITLES.forEach((title, tIdx) => {
+    title.nativeTitle = NATIVE_TITLES[title.slug] || title.title;
     title.consensus = CRITICS_CONSENSUS[title.slug] || title.synopsis;
-    const lead = SPECIFIC_CRITIC_LEAD[title.slug] || {};
+    title.redditPulse = REDDIT_PULSE[title.slug] || [];
+
     const cPlan = CRITIC_PLAN[title.slug] || ['s', 's', 's', 's', 's', 's'];
-    let usedLeadSahi = false;
-    let usedLeadNahi = false;
+    const realPool = REAL_CRITIC_REVIEWS[title.slug] || [];
+    const realSahi = realPool.filter((r) => r.verdict === 'sahi');
+    const realNahi = realPool.filter((r) => r.verdict === 'nahi');
+    let sCursor = 0;
+    let nCursor = 0;
+
     cPlan.forEach((code, idx) => {
-      const profile = CRITIC_PROFILES[(tIdx + idx) % CRITIC_PROFILES.length];
       const verdict = code === 's' ? 'sahi' : 'nahi';
-      const pool = verdict === 'sahi' ? SAHI_QUOTES : NAHI_QUOTES;
-      let text = pool[(tIdx + idx) % pool.length];
-      if (verdict === 'sahi' && lead.sahi && !usedLeadSahi) {
-        text = lead.sahi;
-        usedLeadSahi = true;
-      } else if (verdict === 'nahi' && lead.nahi && !usedLeadNahi) {
-        text = lead.nahi;
-        usedLeadNahi = true;
+      let item = null;
+      if (verdict === 'sahi' && sCursor < realSahi.length) {
+        item = realSahi[sCursor++];
+      } else if (verdict === 'nahi' && nCursor < realNahi.length) {
+        item = realNahi[nCursor++];
       }
+      const profile = CRITIC_PROFILES[(tIdx + idx) % CRITIC_PROFILES.length];
       criticReviews.push({
         id: `cr-${title.slug}-${idx + 1}`,
         titleSlug: title.slug,
-        author: profile.critic,
-        outlet: profile.outlet,
+        author: item ? item.author : profile.critic,
+        outlet: item ? item.outlet : profile.outlet,
+        rating: item && item.rating ? item.rating : verdict === 'sahi' ? '3.5/5' : '2/5',
+        verified: Boolean(item && item.verified),
+        sourceUrl: item && item.sourceUrl ? item.sourceUrl : null,
         verdict,
-        text,
+        text: item ? item.text : title.consensus,
         createdAt: title.releaseDate,
       });
     });
 
     const aPlan = AUDIENCE_PLAN[title.slug] || ['s', 's', 's', 'n'];
+    const audPool = REAL_AUDIENCE_TEXT[title.slug] || {};
+    let asCursor = 0;
+    let anCursor = 0;
     aPlan.forEach((code, idx) => {
       const u = SEED_AUDIENCE_USERS[(tIdx + idx) % SEED_AUDIENCE_USERS.length];
       const verdict = code === 's' ? 'sahi' : 'nahi';
-      const pool = verdict === 'sahi' ? AUDIENCE_SAHI_TEXT : AUDIENCE_NAHI_TEXT;
+      const specificList = audPool[verdict] || [];
+      const fallbackPool = verdict === 'sahi' ? AUDIENCE_SAHI_TEXT : AUDIENCE_NAHI_TEXT;
+      let text;
+      if (verdict === 'sahi' && asCursor < specificList.length) {
+        text = specificList[asCursor++];
+      } else if (verdict === 'nahi' && anCursor < specificList.length) {
+        text = specificList[anCursor++];
+      } else {
+        text = fallbackPool[(tIdx + idx) % fallbackPool.length];
+      }
       audienceReviews.push({
         id: `ar-${title.slug}-${idx + 1}`,
         titleSlug: title.slug,
         username: u.username,
         displayName: u.displayName,
         verdict,
-        text: pool[(tIdx + idx) % pool.length],
+        text,
         createdAt: '2024-11-15T10:00:00.000Z',
       });
     });
