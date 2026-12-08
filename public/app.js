@@ -861,14 +861,13 @@
 
   async function handleDemoLogin() {
     try {
-      const data = await apiRequest('/api/auth/login', {
+      await apiRequest('/api/auth/login', {
         method: 'POST',
-        body: { username: 'cinephile', password: 'sahi123' },
+        body: JSON.stringify({ username: 'cinephile', password: 'sahi123' }),
       });
-      state.user = data.user;
       closeAuthModal();
-      renderAuthControls();
-      showToast(`Signed in as @${data.user.username}`);
+      await refreshAuth();
+      showToast('Signed in as @cinephile');
       await route();
     } catch (err) {
       showToast(err.message || 'Demo login failed');
