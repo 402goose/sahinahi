@@ -40,34 +40,34 @@
     return dict[key] || (I18N.DICT.en && I18N.DICT.en[key]) || key;
   }
 
-  // ---- Bespoke Inline SVG Icons (Zero Emojis) ----
-  function iconSahi(size = 18) {
-    // Golden Indian Marigold (Genda Phool) for Sahi-Meter
-    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="1.4"/><path d="M12 4.2l1.6 3.5 3.8-.5-1.9 3.3 2.7 2.7-3.8.5-.4 3.8-2-3.2-2 3.2-.4-3.8-3.8-.5 2.7-2.7-1.9-3.3 3.8.5L12 4.2z" fill="#F59E0B"/><circle cx="12" cy="12" r="2.3" fill="#FFFBEB"/></svg>`;
+  // ---- Bespoke Indian Cinema SVGs (Zero Emojis) ----
+  function iconSahi(size = 20) {
+    // Lush Multi-Petal Indian Marigold (Genda Phool)
+    return `<svg class="ic" viewBox="0 0 36 36" width="${size}" height="${size}" aria-hidden="true"><g transform="translate(18 18)"><g fill="#F5A623"><ellipse rx="2.9" ry="7" transform="rotate(0) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(36) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(72) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(108) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(144) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(180) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(216) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(252) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(288) translate(0 -7.6)"/><ellipse rx="2.9" ry="7" transform="rotate(324) translate(0 -7.6)"/></g><circle r="4.6" fill="#9A3412"/><circle r="2.4" fill="#FEF08A"/></g></svg>`;
   }
 
-  function iconNahi(size = 18) {
-    // Crimson Slashed Seal for Nahi
-    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#DC2626" fill-opacity="0.22" stroke="#EF4444" stroke-width="1.6"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  function iconNahi(size = 20) {
+    return `<svg class="ic" viewBox="0 0 28 28" width="${size}" height="${size}" aria-hidden="true"><circle cx="14" cy="14" r="11.5" fill="#C93B4B" fill-opacity="0.22" stroke="#C93B4B" stroke-width="1.8"/><path d="M9.6 9.6l8.8 8.8M18.4 9.6l-8.8 8.8" stroke="#F09AA4" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   }
 
-  function iconAudience(verdict, size = 18) {
-    // Steaming Terracotta Kulhad (Chai Cup) for Janta-Meter
-    const cup = verdict === 'sahi' ? '#EA580C' : '#991B1B';
-    const steam = verdict === 'sahi' ? '#FDBA74' : '#FCA5A5';
-    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="M6.2 9.4h11.6l-1.5 9.6a2 2 0 0 1-2 1.7H9.7a2 2 0 0 1-2-1.7L6.2 9.4z" fill="${cup}"/><path d="M5.5 9.4h13" stroke="#FED7AA" stroke-width="1.5" stroke-linecap="round"/><path d="M9 6.6c0-1.2 1-1.6 1-2.8M12 6.6c0-1.2 1-1.6 1-2.8M15 6.6c0-1.2 1-1.6 1-2.8" stroke="${steam}" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+  function iconAudience(verdict, size = 20) {
+    // Steaming Terracotta Kulhad (Chai Cup)
+    const cup = verdict === 'sahi' ? '#C86428' : '#8C2D38';
+    const steam = verdict === 'sahi' ? '#F6B87A' : '#E98893';
+    return `<svg class="ic" viewBox="0 0 28 28" width="${size}" height="${size}" aria-hidden="true"><path d="M7.2 11h13.6l-1.7 11.2a2 2 0 0 1-2 1.7h-6.2a2 2 0 0 1-2-1.7L7.2 11z" fill="${cup}"/><path d="M6.4 11h15.2" stroke="#F6D198" stroke-width="1.5" stroke-linecap="round"/><path d="M10.5 7.8c0-1.3 1-1.8 1-3.1M14 7.8c0-1.3 1-1.8 1-3.1M17.5 7.8c0-1.3 1-1.8 1-3.1" stroke="${steam}" stroke-width="1.5" stroke-linecap="round"/></svg>`;
   }
 
-  function iconCertified(size = 18) {
-    // Gold Wax Seal with Devanagari 'स' (Sahi)
-    return `<svg class="ic" viewBox="0 0 28 28" width="${size}" height="${size}" aria-hidden="true"><path d="M14 1.8l2.8 2.4 3.6-.4 1.2 3.5 3.4 1.6-1 3.6 1.5 3.3-2.9 2.3-.5 3.7-3.6.7-2.4 2.8-3.4-1.3-3.4 1.3-2.4-2.8-3.6-.7-.5-3.7-2.9-2.3 1.5-3.3-1-3.6 3.4-1.6 1.2-3.5 3.6.4L14 1.8z" fill="#D97706"/><circle cx="14" cy="14" r="9" fill="none" stroke="#FEF3C7" stroke-width="1.2" stroke-dasharray="2 1.5"/><text x="14" y="18.2" text-anchor="middle" fill="#FFFBEB" font-size="12.5" font-weight="800" font-family="sans-serif">स</text></svg>`;
+  function iconCertified(size = 24) {
+    // Embossed Metallic Gold Coin with Devanagari 'स'
+    const uid = `cg${size}`;
+    return `<svg class="ic" viewBox="0 0 36 36" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE68A"/><stop offset="55%" stop-color="#D99B38"/><stop offset="100%" stop-color="#8A5714"/></linearGradient></defs><circle cx="18" cy="18" r="16.5" fill="url(#${uid})" stroke="#FEF3C7" stroke-width="1.2"/><circle cx="18" cy="18" r="13" fill="none" stroke="#FEF3C7" stroke-width="0.9" stroke-opacity="0.65"/><text x="18" y="23.5" text-anchor="middle" fill="#1C0F06" font-size="16" font-weight="800" font-family="sans-serif">स</text></svg>`;
   }
 
   function iconReddit(size = 16) {
-    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#FF5700"/><circle cx="12" cy="13.4" r="5.2" fill="#fff"/><circle cx="10.1" cy="12.9" r="1" fill="#FF5700"/><circle cx="13.9" cy="12.9" r="1" fill="#FF5700"/><path d="M9.8 15.4c.7.6 1.4.9 2.2.9s1.5-.3 2.2-.9" fill="none" stroke="#FF5700" stroke-width="1.2" stroke-linecap="round"/><path d="M12 8.2l1.2-3.2 2.8.7" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.7" cy="5.9" r="1.1" fill="#fff"/></svg>`;
+    return `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#E85D26"/><circle cx="12" cy="13.4" r="5.2" fill="#fff"/><circle cx="10.1" cy="12.9" r="1" fill="#E85D26"/><circle cx="13.9" cy="12.9" r="1" fill="#E85D26"/><path d="M9.8 15.4c.7.6 1.4.9 2.2.9s1.5-.3 2.2-.9" fill="none" stroke="#E85D26" stroke-width="1.2" stroke-linecap="round"/><path d="M12 8.2l1.2-3.2 2.8.7" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.7" cy="5.9" r="1.1" fill="#fff"/></svg>`;
   }
 
-  function iconExternal(size = 13) {
+  function iconExternal(size = 12) {
     return `<svg class="ic" viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.5 3.5H3.5v9h9v-3M9.5 2.5h4v4M13.5 2.5L7.5 8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
@@ -107,8 +107,6 @@
     });
     const searchInput = document.getElementById('global-search-input');
     if (searchInput) searchInput.placeholder = t('searchPlaceholder');
-    const searchBtn = document.getElementById('global-search-btn');
-    if (searchBtn) searchBtn.textContent = t('searchBtn');
     const footerNote = document.getElementById('footer-note');
     if (footerNote) footerNote.textContent = t('footerNote');
     const langSel = document.getElementById('ui-lang-select');
@@ -116,7 +114,7 @@
   }
 
   // ---- Static-host localStorage fallback engine ----
-  const LOCAL_KEY = 'sahinahi_static_store_v3';
+  const LOCAL_KEY = 'sahinahi_static_store_v4';
 
   function loadLocalStore() {
     const raw = localStorage.getItem(LOCAL_KEY);
@@ -325,48 +323,39 @@
   }
 
   // ---- UI Rendering Helpers ----
-  function renderTop10Card(item, rank) {
+  function renderTop10Item(item, rank) {
     const cIcon = item.criticVerdict === 'sahi' ? iconSahi(16) : iconNahi(16);
-    const aIcon = iconAudience(item.audienceVerdict, 16);
-    const showNativePrimary = state.uiLang !== 'en' && item.nativeTitle;
+    const aIcon = iconAudience(item.audienceVerdict, 15);
     return `
-      <a href="#/title/${encodeURIComponent(item.slug)}" class="top10-card" data-slug="${esc(item.slug)}">
-        <div class="top10-visual">
-          <span class="top10-rank" aria-hidden="true">${rank}</span>
-          <div class="top10-poster-box">
-            <img src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" loading="lazy" />
-            ${item.certifiedSahi ? `<span class="card-cert-wax" title="${esc(t('certifiedSahi'))}">${iconCertified(26)}</span>` : ''}
+      <a href="#/title/${encodeURIComponent(item.slug)}" class="top10-item" data-slug="${esc(item.slug)}" title="${esc(item.title)} (${item.criticScore}% Sahi)">
+        <span class="top10-num" aria-hidden="true">${rank}</span>
+        <div class="top10-poster-card">
+          <img src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" loading="lazy" />
+          ${item.certifiedSahi ? `<span class="cert-coin" title="${esc(t('certifiedSahi'))}">${iconCertified(26)}</span>` : ''}
+          <div class="poster-score-strip">
+            <span class="poster-score-pair">${cIcon} ${item.criticScore ?? '—'}%</span>
+            <span class="poster-score-pair">${aIcon} ${item.audienceScore ?? '—'}%</span>
           </div>
-        </div>
-        <div class="card-body">
-          <div class="card-scores">
-            <span class="score-mini ${esc(item.criticVerdict)}" title="${esc(t('sahiMeter'))}">${cIcon} ${item.criticScore ?? '—'}%</span>
-            <span class="score-mini ${item.audienceVerdict === 'sahi' ? 'janta-sahi' : 'nahi'}" title="${esc(t('jantaMeter'))}">${aIcon} ${item.audienceScore ?? '—'}%</span>
-          </div>
-          ${item.nativeTitle ? `<div class="card-native">${esc(showNativePrimary ? item.title : item.nativeTitle)}</div>` : ''}
-          <h3 class="card-title">${esc(showNativePrimary ? item.nativeTitle : item.title)}</h3>
-          <div class="card-meta">${esc(item.language)} &middot; ${item.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(item.releaseDate).slice(0, 4))}</div>
         </div>
       </a>
     `;
   }
 
   function renderCard(item) {
-    const cIcon = item.criticVerdict === 'sahi' ? iconSahi(16) : iconNahi(16);
-    const aIcon = iconAudience(item.audienceVerdict, 16);
+    const cIcon = item.criticVerdict === 'sahi' ? iconSahi(15) : iconNahi(15);
+    const aIcon = iconAudience(item.audienceVerdict, 14);
     const showNativePrimary = state.uiLang !== 'en' && item.nativeTitle;
     return `
       <a href="#/title/${encodeURIComponent(item.slug)}" class="title-card" data-slug="${esc(item.slug)}">
         <div class="poster-wrap">
           <img src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" loading="lazy" />
-          ${item.certifiedSahi ? `<span class="card-cert-wax" title="${esc(t('certifiedSahi'))}">${iconCertified(26)}</span>` : ''}
-          <span class="poster-lang-tag">${esc(item.nativeScript || item.language)}</span>
+          ${item.certifiedSahi ? `<span class="cert-coin" title="${esc(t('certifiedSahi'))}">${iconCertified(26)}</span>` : ''}
+          <div class="poster-score-strip">
+            <span class="poster-score-pair">${cIcon} ${item.criticScore ?? '—'}%</span>
+            <span class="poster-score-pair">${aIcon} ${item.audienceScore ?? '—'}%</span>
+          </div>
         </div>
         <div class="card-body">
-          <div class="card-scores">
-            <span class="score-mini ${esc(item.criticVerdict)}" title="${esc(t('sahiMeter'))}">${cIcon} ${item.criticScore ?? '—'}%</span>
-            <span class="score-mini ${item.audienceVerdict === 'sahi' ? 'janta-sahi' : 'nahi'}" title="${esc(t('jantaMeter'))}">${aIcon} ${item.audienceScore ?? '—'}%</span>
-          </div>
           ${item.nativeTitle ? `<div class="card-native">${esc(showNativePrimary ? item.title : item.nativeTitle)}</div>` : ''}
           <h3 class="card-title">${esc(showNativePrimary ? item.nativeTitle : item.title)}</h3>
           <div class="card-meta">${esc(item.language)} &middot; ${item.type === 'ott' ? 'OTT' : 'Film'} &middot; ${esc(String(item.releaseDate).slice(0, 4))}</div>
@@ -375,35 +364,10 @@
     `;
   }
 
-  function renderAuthControls() {
-    const el = document.getElementById('auth-controls');
-    if (state.user) {
-      el.innerHTML = `
-        <button type="button" class="btn btn-outline btn-sm" id="open-profile-btn">@${esc(state.user.username)}</button>
-        <button type="button" class="btn btn-brand btn-sm" id="logout-btn">${esc(t('signOut'))}</button>
-      `;
-      document.getElementById('open-profile-btn').addEventListener('click', openProfileModal);
-      document.getElementById('logout-btn').addEventListener('click', handleLogout);
-    } else {
-      el.innerHTML = `
-        <button type="button" class="btn btn-outline btn-sm" id="open-login-btn">${esc(t('signIn'))}</button>
-        <button type="button" class="btn btn-brand btn-sm" id="open-register-btn">${esc(t('join'))}</button>
-      `;
-      document.getElementById('open-login-btn').addEventListener('click', () => openAuthModal('login'));
-      document.getElementById('open-register-btn').addEventListener('click', () => openAuthModal('register'));
-    }
-  }
-
-  function updateActiveNav(route) {
-    document.querySelectorAll('.header-nav a').forEach((a) => {
-      a.classList.toggle('active', a.dataset.nav === route);
-    });
-  }
-
   function renderSplitCard(item) {
     const isNahi = item.criticVerdict === 'nahi';
     const reason = isNahi
-      ? `Nahi Verdict (<60% Critics)`
+      ? 'Nahi Verdict (<60% Critics)'
       : item.criticReviewCount < 6
       ? `Not Certified (${item.criticReviewCount}/6 critics min)`
       : `Not Certified (${item.criticScore}% < 75% threshold)`;
@@ -432,28 +396,53 @@
     `;
   }
 
-  function renderHeroMarquee(featured, idx) {
+  function renderAuthControls() {
+    const el = document.getElementById('auth-controls');
+    if (state.user) {
+      el.innerHTML = `
+        <button type="button" class="btn btn-ghost btn-sm" id="open-profile-btn">@${esc(state.user.username)}</button>
+        <button type="button" class="btn btn-gold btn-sm" id="logout-btn">${esc(t('signOut'))}</button>
+      `;
+      document.getElementById('open-profile-btn').addEventListener('click', openProfileModal);
+      document.getElementById('logout-btn').addEventListener('click', handleLogout);
+    } else {
+      el.innerHTML = `
+        <button type="button" class="btn btn-ghost btn-sm" id="open-login-btn">${esc(t('signIn'))}</button>
+        <button type="button" class="btn btn-gold btn-sm" id="open-register-btn">${esc(t('join'))}</button>
+      `;
+      document.getElementById('open-login-btn').addEventListener('click', () => openAuthModal('login'));
+      document.getElementById('open-register-btn').addEventListener('click', () => openAuthModal('register'));
+    }
+  }
+
+  function updateActiveNav(route) {
+    document.querySelectorAll('.header-nav a').forEach((a) => {
+      a.classList.toggle('active', a.dataset.nav === route);
+    });
+  }
+
+  function renderHeroContent(featured, idx) {
     const count = featured.length;
     const current = featured[idx] || featured[0];
     const prevIdx = (idx - 1 + count) % count;
     const nextIdx = (idx + 1) % count;
-    const prevItem = featured[prevIdx];
-    const nextItem = featured[nextIdx];
+    const back1Idx = (idx + 1) % count;
+    const back2Idx = (idx + 2) % count;
 
-    const cIcon = current.criticVerdict === 'sahi' ? iconSahi(26) : iconNahi(26);
-    const aIcon = iconAudience(current.audienceVerdict, 26);
+    const cIcon = current.criticVerdict === 'sahi' ? iconSahi(30) : iconNahi(30);
+    const aIcon = iconAudience(current.audienceVerdict, 28);
     const showNativePrimary = state.uiLang !== 'en' && current.nativeTitle;
 
     return `
       <div class="hero-bg" style="background-image:url('${esc(current.posterUrl)}')"></div>
       <div class="hero-scrim"></div>
-      <div class="hero-grid">
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <div class="marquee-kicker-row">
-            <span class="marquee-pill"><span class="live-dot"></span>${esc(t('nowShowing'))} &middot; #${current.trendingRank || idx + 1} ${esc(t('inIndia'))}</span>
-            <span class="pill pill-dark">${esc(current.language)} &middot; ${current.type === 'ott' ? esc(t('ottSeries')) : esc(t('featureFilm'))}</span>
-            ${current.certifiedSahi ? `<span class="pill pill-certified">${iconCertified(16)} ${esc(t('certifiedSahi'))}</span>` : ''}
+          <div class="marquee-bulb-pill">
+            <span>${esc(t('nowShowing'))}</span>
+            <strong>#${current.trendingRank || idx + 1} ${esc(t('inIndia'))}</strong>
           </div>
+
           <div class="hero-title-row">
             <a href="#/title/${encodeURIComponent(current.slug)}" class="hero-mobile-poster" aria-label="Open ${esc(current.title)}">
               <img src="${esc(current.posterUrl)}" alt="${esc(current.title)} poster" />
@@ -461,63 +450,67 @@
             <div>
               ${current.nativeTitle ? `<div class="hero-native-eyebrow">${esc(showNativePrimary ? current.title : current.nativeTitle)}</div>` : ''}
               <h1 class="hero-title"><a href="#/title/${encodeURIComponent(current.slug)}">${esc(showNativePrimary ? current.nativeTitle : current.title)}</a></h1>
-              <div class="hero-meta">${esc(current.genres.join(' / '))} &middot; Dir. ${esc(current.director)} &middot; ${esc(String(current.releaseDate).slice(0, 4))} &middot; ${esc(current.platform)}</div>
             </div>
           </div>
-          <p class="hero-consensus">${esc(current.consensus || current.synopsis)}</p>
+
+          <div class="hero-chips">
+            <span class="meta-chip">${esc(current.language)}</span>
+            <span class="meta-chip">${esc(String(current.releaseDate).slice(0, 4))}</span>
+            <span class="meta-chip">${esc(current.runtime)}</span>
+            <span class="meta-chip">${esc(current.genres.join(' · '))}</span>
+          </div>
+
+          <p class="hero-synopsis">${esc(current.consensus || current.synopsis)}</p>
+
           <div class="hero-meters">
-            <div class="hero-meter-card">
-              ${cIcon}
-              <div>
-                <span class="hero-meter-num">${current.criticScore}%</span>
-                <span class="hero-meter-lbl">${esc(t('sahiMeter'))} &middot; ${current.criticReviewCount} ${esc(t('critics'))}</span>
-              </div>
+            <div class="meter-glass">
+              <div class="meter-glass-kicker">${esc(t('sahiMeter'))}</div>
+              <div class="meter-glass-subkicker">${esc(t('critics'))} &middot; समीक्षक</div>
+              <div class="meter-glass-val">${cIcon}<span>${current.criticScore}<span class="pct">%</span></span></div>
+              <div class="meter-glass-foot">${current.criticReviewCount} reviews</div>
             </div>
-            <div class="hero-meter-card">
-              ${aIcon}
-              <div>
-                <span class="hero-meter-num">${current.audienceScore}%</span>
-                <span class="hero-meter-lbl">${esc(t('jantaMeter'))} &middot; ${current.audienceReviewCount} ${esc(t('janta'))}</span>
-              </div>
+            <div class="meter-glass">
+              <div class="meter-glass-kicker">${esc(t('jantaMeter'))}</div>
+              <div class="meter-glass-subkicker">${esc(t('janta'))} &middot; जनता</div>
+              <div class="meter-glass-val">${aIcon}<span>${current.audienceScore}<span class="pct">%</span></span></div>
+              <div class="meter-glass-foot">${current.audienceReviewCount} ratings</div>
             </div>
           </div>
+
           <div class="hero-actions">
-            <a href="#/title/${encodeURIComponent(current.slug)}" class="btn btn-brand">${esc(t('readReviewsRate'))}</a>
-            <a href="#/browse" class="btn btn-outline">${esc(t('browseAll'))}</a>
+            <a href="#/title/${encodeURIComponent(current.slug)}" class="btn btn-gold">${esc(t('readReviewsRate'))}</a>
+            <a href="#/browse" class="btn btn-ghost">${esc(t('browseAll'))}</a>
           </div>
         </div>
 
-        <div class="hero-fan-wrap">
+        <div class="hero-visual-col">
           <div class="poster-fan">
-            <button type="button" class="fan-card fan-left" data-spot-idx="${prevIdx}" aria-label="Show ${esc(prevItem.title)}">
-              <img src="${esc(prevItem.posterUrl)}" alt="${esc(prevItem.title)}" />
+            <button type="button" class="fan-card fan-back-2" data-spot-idx="${back2Idx}" aria-label="Show ${esc(featured[back2Idx].title)}">
+              <img src="${esc(featured[back2Idx].posterUrl)}" alt="${esc(featured[back2Idx].title)}" />
             </button>
-            <button type="button" class="fan-card fan-right" data-spot-idx="${nextIdx}" aria-label="Show ${esc(nextItem.title)}">
-              <img src="${esc(nextItem.posterUrl)}" alt="${esc(nextItem.title)}" />
+            <button type="button" class="fan-card fan-back-1" data-spot-idx="${back1Idx}" aria-label="Show ${esc(featured[back1Idx].title)}">
+              <img src="${esc(featured[back1Idx].posterUrl)}" alt="${esc(featured[back1Idx].title)}" />
             </button>
             <a href="#/title/${encodeURIComponent(current.slug)}" class="fan-card fan-main" aria-label="Open ${esc(current.title)}">
               <img src="${esc(current.posterUrl)}" alt="${esc(current.title)} poster" />
-              ${current.certifiedSahi ? `<span class="fan-cert-overlay">${iconCertified(34)}</span>` : ''}
+              ${current.certifiedSahi ? `<span class="cert-coin">${iconCertified(34)}</span>` : ''}
             </a>
           </div>
-        </div>
-      </div>
 
-      <div class="hero-controls-bar">
-        <div class="hero-thumbs">
-          ${featured
-            .map(
-              (item, i) => `
-            <button type="button" class="hero-thumb ${i === idx ? 'active' : ''}" data-spot-idx="${i}">
-              <img src="${esc(item.posterUrl)}" alt="" />
-              <span>${esc(item.title)}</span>
-            </button>`
-            )
-            .join('')}
-        </div>
-        <div class="hero-nav-arrows">
-          <button type="button" class="icon-circle-btn" data-spot-idx="${prevIdx}" aria-label="Previous title">&larr;</button>
-          <button type="button" class="icon-circle-btn" data-spot-idx="${nextIdx}" aria-label="Next title">&rarr;</button>
+          <div class="hero-switcher">
+            <button type="button" class="icon-circle-btn" data-spot-idx="${prevIdx}" aria-label="Previous title">&lsaquo;</button>
+            <div class="switcher-thumbs">
+              ${featured
+                .map(
+                  (item, i) => `
+                <button type="button" class="switcher-thumb ${i === idx ? 'active' : ''}" data-spot-idx="${i}" title="${esc(item.title)}">
+                  <img src="${esc(item.posterUrl)}" alt="${esc(item.title)}" />
+                </button>`
+                )
+                .join('')}
+            </div>
+            <button type="button" class="icon-circle-btn" data-spot-idx="${nextIdx}" aria-label="Next title">&rsaquo;</button>
+          </div>
         </div>
       </div>
     `;
@@ -540,7 +533,7 @@
       .slice(0, 8);
     const certified = data.titles.filter((x) => x.certifiedSahi).slice(0, 8);
 
-    const featuredSlugs = ['12th-fail', 'laapataa-ladies', 'maharaja', 'manjummel-boys', 'aavesham'];
+    const featuredSlugs = ['12th-fail', 'laapataa-ladies', 'maharaja', 'manjummel-boys', 'stree-2'];
     const featured = featuredSlugs.map((sl) => data.titles.find((x) => x.slug === sl)).filter(Boolean);
     const spotlightList = featured.length ? featured : top10.slice(0, 5);
     const polarizing = data.titles.filter((x) => !x.certifiedSahi);
@@ -548,12 +541,25 @@
     for (const item of data.titles) langCounts[item.language] = (langCounts[item.language] || 0) + 1;
 
     root.innerHTML = `
+      <section class="hero-stage" id="hero-marquee">
+        ${renderHeroContent(spotlightList, state.spotlightIdx % spotlightList.length)}
+      </section>
+
       <div class="container">
-        <section class="hero-marquee" id="hero-marquee">
-          ${renderHeroMarquee(spotlightList, state.spotlightIdx % spotlightList.length)}
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title">${esc(t('top10Title'))}</h2>
+              <p class="section-subtitle">${esc(t('top10Sub'))}</p>
+            </div>
+            <a href="#/browse" class="section-link">${esc(t('viewAll'))} &rarr;</a>
+          </div>
+          <div class="top10-rail">
+            ${top10.map((item, i) => renderTop10Item(item, i + 1)).join('')}
+          </div>
         </section>
 
-        <nav class="lang-bar" aria-label="Browse by language and format">
+        <nav class="lang-strip" aria-label="Browse by language and format">
           <a href="#/browse" class="chip active">${esc(t('allTitles'))} (${data.titles.length})</a>
           ${data.facets.languages
             .map(
@@ -567,20 +573,7 @@
 
         <section class="section">
           <div class="section-header">
-            <div>
-              <h2 class="section-title">${esc(t('top10Title'))}</h2>
-              <p class="section-subtitle">${esc(t('top10Sub'))}</p>
-            </div>
-            <a href="#/browse" class="section-link">${esc(t('viewAll'))} &rarr;</a>
-          </div>
-          <div class="top10-rail">
-            ${top10.map((item, i) => renderTop10Card(item, i + 1)).join('')}
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <div>
+            <div class="section-title-group">
               <h2 class="section-title">${esc(t('newReleasesTitle'))}</h2>
               <p class="section-subtitle">${esc(t('newReleasesSub'))}</p>
             </div>
@@ -591,7 +584,7 @@
 
         <section class="section">
           <div class="section-header">
-            <div>
+            <div class="section-title-group">
               <h2 class="section-title">${esc(t('certifiedTitle'))}</h2>
               <p class="section-subtitle">${esc(t('certifiedSub'))}</p>
             </div>
@@ -604,7 +597,7 @@
           polarizing.length
             ? `<section class="section" id="polarizing-section">
                 <div class="section-header">
-                  <div>
+                  <div class="section-title-group">
                     <h2 class="section-title">${esc(t('polarizingTitle'))}</h2>
                     <p class="section-subtitle">${esc(t('polarizingSub'))}</p>
                   </div>
@@ -621,7 +614,7 @@
       const stage = document.getElementById('hero-marquee');
       if (!stage) return;
       state.spotlightIdx = ((nextIdx % spotlightList.length) + spotlightList.length) % spotlightList.length;
-      stage.innerHTML = renderHeroMarquee(spotlightList, state.spotlightIdx);
+      stage.innerHTML = renderHeroContent(spotlightList, state.spotlightIdx);
       bindHeroControls();
     }
 
@@ -676,9 +669,9 @@
       : t('browseAll');
 
     root.innerHTML = `
-      <div class="container">
+      <div class="container browse-wrap">
         <div class="section-header">
-          <div>
+          <div class="section-title-group">
             <h1 class="section-title">${esc(heading)}</h1>
             <p class="section-subtitle">${esc(t('top10Sub'))}</p>
           </div>
@@ -725,7 +718,7 @@
 
             ${
               state.filters.q || state.filters.language !== 'All' || state.filters.genre !== 'All' || state.filters.type !== 'All' || state.filters.certified
-                ? `<button type="button" class="btn btn-outline btn-sm" id="inline-clear-filters">Clear Filters</button>`
+                ? `<button type="button" class="btn btn-ghost btn-sm" id="inline-clear-filters">Clear Filters</button>`
                 : ''
             }
 
@@ -739,7 +732,7 @@
             : `<div class="empty-state">
                  <h3>No titles match those filters</h3>
                  <p>Try clearing your search or switching languages.</p>
-                 <button type="button" class="btn btn-brand btn-sm" id="reset-filters-btn">Reset Filters</button>
+                 <button type="button" class="btn btn-gold btn-sm" id="reset-filters-btn">Reset Filters</button>
                </div>`
         }
       </div>
@@ -792,7 +785,7 @@
     try {
       data = await apiRequest(`/api/titles/${encodeURIComponent(slug)}`);
     } catch {
-      root.innerHTML = `<div class="container"><div class="empty-state"><h2>Title not found</h2><a href="#/" class="btn btn-brand btn-sm">Back to Home</a></div></div>`;
+      root.innerHTML = `<div class="container browse-wrap"><div class="empty-state"><h2>Title not found</h2><a href="#/" class="btn btn-gold btn-sm">Back to Home</a></div></div>`;
       return;
     }
 
@@ -802,8 +795,6 @@
     state.selectedVerdict = myReview ? myReview.verdict : 'sahi';
     state.reviewFilter = { critic: 'all', audience: 'all' };
 
-    const cVerdictText = item.criticVerdict === 'sahi' ? `${t('sahi')} (Fresh)` : `${t('nahi')} (Rotten)`;
-    const aVerdictText = item.audienceVerdict === 'sahi' ? `${t('sahi')} (Fresh)` : `${t('nahi')} (Rotten)`;
     const showNativePrimary = state.uiLang !== 'en' && item.nativeTitle;
 
     const castProfiles = (item.castProfiles && item.castProfiles.length)
@@ -825,10 +816,8 @@
         let score = 0;
         if (other.language === item.language) score += 3;
         if (other.type === item.type) score += 1;
-        const sharedGenres = (other.genres || []).filter((g) => (item.genres || []).includes(g)).length;
-        score += sharedGenres * 2;
-        const sharedCast = (other.cast || []).filter((c) => (item.cast || []).includes(c)).length;
-        score += sharedCast * 4;
+        score += (other.genres || []).filter((g) => (item.genres || []).includes(g)).length * 2;
+        score += (other.cast || []).filter((c) => (item.cast || []).includes(c)).length * 4;
         if (other.certifiedSahi) score += 0.5;
         return { other, score };
       })
@@ -855,7 +844,7 @@
             <p class="review-text">&ldquo;${esc(r.text)}&rdquo;</p>
             <div class="review-foot">
               <div class="chip-row">
-                ${r.rating ? `<span class="review-rating-tag">Score: ${esc(r.rating)}</span>` : ''}
+                ${r.rating ? `<span class="review-rating-tag">${esc(r.rating)}</span>` : ''}
                 ${r.verified ? `<span class="pill pill-verified">${esc(t('verifiedPress'))}</span>` : ''}
               </div>
               ${
@@ -890,74 +879,72 @@
     }
 
     root.innerHTML = `
-      <div class="container">
-        <a href="#/browse" class="back-link">&larr; ${esc(t('backToCatalog'))}</a>
+      <section class="detail-stage">
+        <div class="detail-banner-bg" style="background-image:url('${esc(item.posterUrl)}')"></div>
+        <div class="detail-banner-scrim"></div>
+        ${item.nativeTitle ? `<div class="detail-watermark" aria-hidden="true">${esc(item.nativeTitle)}</div>` : ''}
+        <div class="container detail-stage-inner">
+          <a href="#/browse" class="back-link">&larr; ${esc(t('backToCatalog'))}</a>
 
-        <article class="detail-banner">
-          <div class="detail-banner-bg" style="background-image:url('${esc(item.posterUrl)}')"></div>
-          <div class="detail-banner-scrim"></div>
           <div class="detail-hero">
             <div class="detail-poster">
               <img src="${esc(item.posterUrl)}" alt="${esc(item.title)} poster" />
-              ${item.certifiedSahi ? `<span class="fan-cert-overlay">${iconCertified(38)}</span>` : ''}
             </div>
 
             <div>
-              <div class="detail-badges">
-                <span class="pill pill-dark">${esc(item.language)} (${esc(item.nativeScript)})</span>
-                <span class="pill pill-dark">${item.type === 'ott' ? esc(t('ottSeries')) : esc(t('featureFilm'))}</span>
-                ${item.certifiedSahi ? `<span class="pill pill-certified" data-testid="certified-badge">${iconCertified(16)} ${esc(t('certifiedSahi'))}</span>` : ''}
-              </div>
-
+              <div class="detail-lang-line">${esc(item.nativeScript)} ${esc(item.language)} <span>&middot; ${item.type === 'ott' ? esc(t('ottSeries')) : esc(t('featureFilm'))}</span></div>
               ${item.nativeTitle ? `<div class="detail-native">${esc(showNativePrimary ? item.title : item.nativeTitle)}</div>` : ''}
               <h1 class="detail-title">${esc(showNativePrimary ? item.nativeTitle : item.title)}</h1>
+
               <div class="detail-submeta">
-                <span>${esc(formatDate(item.releaseDate))} &middot; ${esc(item.runtime)}</span>
+                <span class="meta-chip">${esc(formatDate(item.releaseDate))}</span>
+                <span class="meta-chip">${esc(item.runtime)}</span>
                 ${(item.genres || []).map((g) => `<a href="#/browse?genre=${encodeURIComponent(g)}" class="genre-pill">${esc(g)}</a>`).join('')}
               </div>
 
-              <div class="detail-action-row">
-                <button type="button" class="btn btn-brand btn-sm" id="jump-rate-btn">${esc(t('rateNowBtn'))}</button>
-                <button type="button" class="btn btn-outline btn-sm" id="share-title-btn">${esc(t('shareBtn'))}</button>
+              <p class="detail-synopsis">${esc(item.synopsis)}</p>
+              ${item.consensus ? `<p class="consensus-line"><strong>${esc(t('criticsConsensus'))}:</strong> ${esc(item.consensus)}</p>` : ''}
+
+              <div class="scoreboard">
+                <div class="meter-box">
+                  <div class="meter-glass-kicker">${esc(t('sahiMeter'))}</div>
+                  <div class="meter-glass-subkicker">${esc(t('critics'))} &middot; समीक्षक</div>
+                  <div class="meter-value ${esc(item.criticVerdict)}" id="critic-score-value">
+                    ${item.criticVerdict === 'sahi' ? iconSahi(32) : iconNahi(32)}
+                    <span>${item.criticScore ?? '—'}<span class="pct">%</span></span>
+                  </div>
+                  <div class="meter-bar"><div class="meter-fill ${esc(item.criticVerdict)}" style="width:${item.criticScore ?? 0}%"></div></div>
+                  <div class="meter-sub">${item.criticReviewCount} reviews &middot; ${item.criticSahiCount} ${esc(t('sahi'))} &middot; ${item.criticReviewCount - item.criticSahiCount} ${esc(t('nahi'))}</div>
+                </div>
+
+                <div class="meter-box">
+                  <div class="meter-glass-kicker">${esc(t('jantaMeter'))}</div>
+                  <div class="meter-glass-subkicker">${esc(t('janta'))} &middot; जनता</div>
+                  <div class="meter-value ${esc(item.audienceVerdict)}" id="audience-score-value">
+                    ${iconAudience(item.audienceVerdict, 30)}
+                    <span>${item.audienceScore ?? '—'}<span class="pct">%</span></span>
+                  </div>
+                  <div class="meter-bar"><div class="meter-fill ${esc(item.audienceVerdict)}" id="audience-meter-fill" style="width:${item.audienceScore ?? 0}%"></div></div>
+                  <div class="meter-sub" id="audience-score-sub">${item.audienceReviewCount} ratings &middot; ${item.audienceSahiCount} ${esc(t('sahi'))} &middot; ${item.audienceReviewCount - item.audienceSahiCount} ${esc(t('nahi'))}</div>
+                </div>
               </div>
 
               ${
-                item.consensus
-                  ? `<div class="consensus-box">
-                       <div class="consensus-label">${esc(t('criticsConsensus'))}</div>
-                       <p class="consensus-text">${esc(item.consensus)}</p>
+                item.certifiedSahi
+                  ? `<div class="cert-plaque" data-testid="certified-badge">
+                       ${iconCertified(42)}
+                       <div>
+                         <div class="cert-plaque-kicker">Certificate</div>
+                         <div class="cert-plaque-title">${esc(t('certifiedSahi').toUpperCase())}</div>
+                         <div class="cert-plaque-sub">प्रमाणित सही &middot; Critics ${item.criticScore}% of ${item.criticReviewCount} &middot; Janta ${item.audienceScore}% of ${item.audienceReviewCount}</div>
+                       </div>
                      </div>`
                   : ''
               }
 
-              <p class="detail-synopsis">${esc(item.synopsis)}</p>
-
-              <div class="scoreboard">
-                <div class="meter-box">
-                  <div class="meter-header">
-                    <span class="meter-label">${esc(t('sahiMeter'))}</span>
-                    <span class="pill ${item.criticVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}">${esc(cVerdictText)}</span>
-                  </div>
-                  <div class="meter-value ${esc(item.criticVerdict)}" id="critic-score-value">
-                    ${item.criticVerdict === 'sahi' ? iconSahi(30) : iconNahi(30)}
-                    <span>${item.criticScore ?? '—'}%</span>
-                  </div>
-                  <div class="meter-bar"><div class="meter-fill ${esc(item.criticVerdict)}" style="width:${item.criticScore ?? 0}%"></div></div>
-                  <div class="meter-sub">${item.criticSahiCount} ${esc(t('sahi'))} / ${item.criticReviewCount} ${esc(t('critics'))}${item.certifiedSahi ? ` &middot; ${esc(t('certifiedSahi'))}` : ''}</div>
-                </div>
-
-                <div class="meter-box">
-                  <div class="meter-header">
-                    <span class="meter-label">${esc(t('jantaMeter'))}</span>
-                    <span class="pill ${item.audienceVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}" id="audience-verdict-pill">${esc(aVerdictText)}</span>
-                  </div>
-                  <div class="meter-value ${esc(item.audienceVerdict)}" id="audience-score-value">
-                    ${iconAudience(item.audienceVerdict, 30)}
-                    <span>${item.audienceScore ?? '—'}%</span>
-                  </div>
-                  <div class="meter-bar"><div class="meter-fill ${esc(item.audienceVerdict)}" id="audience-meter-fill" style="width:${item.audienceScore ?? 0}%"></div></div>
-                  <div class="meter-sub" id="audience-score-sub">${item.audienceSahiCount} ${esc(t('sahi'))} / ${item.audienceReviewCount} ${esc(t('janta'))}</div>
-                </div>
+              <div class="detail-action-row">
+                <button type="button" class="btn btn-gold" id="jump-rate-btn">${esc(t('rateNowBtn'))}</button>
+                <button type="button" class="btn btn-ghost" id="share-title-btn">${esc(t('shareBtn'))}</button>
               </div>
 
               <div class="detail-facts">
@@ -968,8 +955,10 @@
               </div>
             </div>
           </div>
-        </article>
+        </div>
+      </section>
 
+      <div class="container">
         <section class="cast-section" aria-label="Cast and Crew">
           <div class="section-header">
             <h2 class="section-title">${esc(t('castCrew'))}</h2>
@@ -999,7 +988,7 @@
                   <h2>${iconReddit(20)} ${esc(t('redditPulseTitle'))}</h2>
                   <span class="pill pill-dark">${redditPulse.length} ${redditPulse.length === 1 ? 'Community Board' : 'Community Boards'}</span>
                 </div>
-                <p class="section-subtitle" style="margin:0;">${esc(t('redditPulseSub'))}</p>
+                <p class="section-subtitle">${esc(t('redditPulseSub'))}</p>
                 <div class="reddit-grid">
                   ${redditPulse
                     .map(
@@ -1040,17 +1029,17 @@
                   <textarea id="review-text-input" class="review-textarea" maxlength="500" placeholder="Share your take on ${esc(item.title)} (optional, up to 500 characters)...">${esc(myReview ? myReview.text : '')}</textarea>
                   <div class="review-form-actions">
                     <div class="chip-row">
-                      <button type="submit" class="btn btn-brand">${myReview ? esc(t('saveChanges')) : esc(t('submitRating'))}</button>
-                      ${myReview ? `<button type="button" class="btn btn-outline" id="delete-review-btn" data-id="${esc(myReview.id)}">${esc(t('deleteReview'))}</button>` : ''}
+                      <button type="submit" class="btn btn-gold">${myReview ? esc(t('saveChanges')) : esc(t('submitRating'))}</button>
+                      ${myReview ? `<button type="button" class="btn btn-ghost" id="delete-review-btn" data-id="${esc(myReview.id)}">${esc(t('deleteReview'))}</button>` : ''}
                     </div>
                     <span class="review-outlet">Signed in as <strong>${esc(state.user.displayName)}</strong> (@${esc(state.user.username)})</span>
                   </div>
                 </form>`
-              : `<p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">Sign in or try the instant demo account to mark <strong>${esc(item.title)}</strong> as Sahi or Nahi and recalculate the live Janta-Meter.</p>
+              : `<p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">Sign in or try the instant demo account to mark <strong>${esc(item.title)}</strong> as Sahi or Nahi and update the live Janta-Meter.</p>
                  <div class="chip-row">
-                   <button type="button" class="btn btn-brand" id="inline-demo-signin-btn">${esc(t('tryDemo'))}</button>
-                   <button type="button" class="btn btn-outline" id="inline-signin-btn">${esc(t('signIn'))}</button>
-                   <button type="button" class="btn btn-outline" id="inline-register-btn">${esc(t('join'))}</button>
+                   <button type="button" class="btn btn-gold" id="inline-demo-signin-btn">${esc(t('tryDemo'))}</button>
+                   <button type="button" class="btn btn-ghost" id="inline-signin-btn">${esc(t('signIn'))}</button>
+                   <button type="button" class="btn btn-ghost" id="inline-register-btn">${esc(t('join'))}</button>
                  </div>`
           }
         </section>
@@ -1085,7 +1074,7 @@
           relatedTitles.length
             ? `<section class="section" style="margin-top:26px;">
                 <div class="section-header">
-                  <div>
+                  <div class="section-title-group">
                     <h2 class="section-title">${esc(t('moreLikeThis'))}</h2>
                     <p class="section-subtitle">${esc(t('moreLikeThisSub'))}</p>
                   </div>
@@ -1144,19 +1133,16 @@
     function applyUpdatedAudience(updatedTitle, updatedReviews) {
       currentAudienceReviews = updatedReviews;
       const valEl = document.getElementById('audience-score-value');
-      const pillEl = document.getElementById('audience-verdict-pill');
       const fillEl = document.getElementById('audience-meter-fill');
       const subEl = document.getElementById('audience-score-sub');
       const countEl = document.getElementById('audience-count-heading');
       const listEl = document.getElementById('audience-reviews-list');
 
       valEl.className = `meter-value ${updatedTitle.audienceVerdict}`;
-      valEl.innerHTML = `${iconAudience(updatedTitle.audienceVerdict, 30)}<span>${updatedTitle.audienceScore ?? '—'}%</span>`;
-      pillEl.className = `pill ${updatedTitle.audienceVerdict === 'sahi' ? 'pill-sahi' : 'pill-nahi'}`;
-      pillEl.textContent = updatedTitle.audienceVerdict === 'sahi' ? `${t('sahi')} (Fresh)` : `${t('nahi')} (Rotten)`;
+      valEl.innerHTML = `${iconAudience(updatedTitle.audienceVerdict, 30)}<span>${updatedTitle.audienceScore ?? '—'}<span class="pct">%</span></span>`;
       fillEl.className = `meter-fill ${updatedTitle.audienceVerdict}`;
       fillEl.style.width = `${updatedTitle.audienceScore ?? 0}%`;
-      subEl.textContent = `${updatedTitle.audienceSahiCount} ${t('sahi')} / ${updatedTitle.audienceReviewCount} ${t('janta')}`;
+      subEl.textContent = `${updatedTitle.audienceReviewCount} ratings · ${updatedTitle.audienceSahiCount} ${t('sahi')} · ${updatedTitle.audienceReviewCount - updatedTitle.audienceSahiCount} ${t('nahi')}`;
       countEl.textContent = String(updatedReviews.length);
       listEl.innerHTML = renderAudienceList(updatedReviews, state.reviewFilter.audience);
     }
@@ -1228,12 +1214,12 @@
       title.textContent = 'Create your SahiNahi account';
       hint.textContent = 'Rate Indian movies and OTT shows as Sahi or Nahi and update live Janta-Meter scores.';
       displayWrap.classList.remove('hidden');
-      submitBtn.textContent = 'Create Account';
+      submitBtn.textContent = 'Sign up';
     } else {
-      title.textContent = 'Sign in to SahiNahi';
+      title.textContent = 'Log in to SahiNahi';
       hint.innerHTML = 'Demo account: <code>cinephile</code> / <code>sahi123</code>';
       displayWrap.classList.add('hidden');
-      submitBtn.textContent = 'Sign In';
+      submitBtn.textContent = 'Log in';
     }
     modal.classList.remove('hidden');
     document.getElementById('auth-username').focus();
